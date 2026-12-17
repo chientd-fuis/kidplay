@@ -44,10 +44,10 @@ export default function PinPad({ child, lang, onOk }: { child: { id: string; nam
         <div className="pinwrap">
           <div className="pinleft">
             <div className="card" style={{ padding: '18px 26px', position: 'relative', maxWidth: 440 }}>
-              <p style={{ margin: 0, fontSize: 'clamp(24px, 4vh, 36px)', lineHeight: 1.1, fontWeight: 800 }}>{tr('enterPin', lang)}</p>
+              <p style={{ margin: 0, fontSize: 'clamp(24px, 4cqh, 36px)', lineHeight: 1.1, fontWeight: 800 }}>{tr('enterPin', lang)}</p>
               <p className="sub" style={{ marginTop: 6 }}>{tr('askParent', lang)}</p>
             </div>
-            <Mascot char={look.char} expr={state === 'bad' || state === 'locked' ? 'wow' : state === 'ok' ? 'happy' : 'smile'} anim={state === 'ok' ? 'cheer' : state === 'bad' ? null : 'wave'} size="min(320px, 42vh)" />
+            <Mascot char={look.char} expr={state === 'bad' || state === 'locked' ? 'wow' : state === 'ok' ? 'happy' : 'smile'} anim={state === 'ok' ? 'cheer' : state === 'bad' ? null : 'wave'} size="min(320px, 42cqh)" />
           </div>
           <div className="pinright">
             <div className={'row ' + (state === 'bad' || state === 'locked' ? 'shake' : '')} style={{ gap: 16 }} aria-label={`${code.length}/4`}>
@@ -57,7 +57,7 @@ export default function PinPad({ child, lang, onOk }: { child: { id: string; nam
             <div className="keys">
               {keys.map((k, i) => k === '' ? <span key={i} /> : (
                 <button key={i} className="btn" aria-label={k === 'del' ? tr('del', lang) : k} onClick={() => press(k)}
-                  style={{ borderRadius: 24, background: k === 'del' ? '#FCA5A5' : '#fff', fontSize: k === 'del' ? 24 : 'clamp(32px, 5.5vh, 44px)', padding: 0, minHeight: 0 }}>
+                  style={{ borderRadius: 24, background: k === 'del' ? '#FCA5A5' : '#fff', fontSize: k === 'del' ? 24 : 'clamp(32px, 5.5cqh, 44px)', padding: 0, minHeight: 0 }}>
                   {k === 'del' ? tr('del', lang) : k}
                 </button>
               ))}
@@ -69,8 +69,8 @@ export default function PinPad({ child, lang, onOk }: { child: { id: string; nam
         .pinwrap { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
         .pinleft { display: flex; flex-direction: column; align-items: center; gap: 12px; }
         .pinright { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(56px, 10.5vh, 90px); gap: clamp(8px, 1.6vh, 16px); width: min(380px, 100%); }
-        @media (max-height: 500px) { .pinleft .card { display: none; } }
+        .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(56px, 10.5cqh, 90px); gap: clamp(8px, 1.6cqh, 16px); width: min(380px, 100%); }
+        @container kid (max-height: 500px) { .pinleft .card { display: none; } }
       `}</style>
     </div>
   );

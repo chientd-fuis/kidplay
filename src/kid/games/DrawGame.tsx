@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Mascot from '@/components/Mascot';
 import Icon from '@/components/Icon';
-import { E2E, sfx, tr } from '@/lib/client/kid';
+import { E2E, localXY, sfx, tr } from '@/lib/client/kid';
 import type { GameProps } from '../types';
 
 const PALETTE = ['#3B2A20', '#EF4444', '#F97316', '#FACC15', '#22C55E', '#3B82F6', '#A855F7', '#EC4899'];
@@ -73,7 +73,7 @@ export default function DrawGame({ game, lang, mascot, onDone, onProgress, setPr
     }
   }
 
-  const pos = (e: React.PointerEvent) => { const r = cv.current!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as [number, number]; };
+  const pos = (e: React.PointerEvent) => localXY(e, cv.current!);
   const stroke = (a: [number, number], b: [number, number], p = 0.5) => {
     const c = cv.current!, x = c.getContext('2d')!;
     x.strokeStyle = color === 'eraser' ? '#fff' : color; x.lineWidth = size * (0.6 + p * 0.8); x.lineCap = 'round'; x.lineJoin = 'round';
@@ -120,8 +120,8 @@ export default function DrawGame({ game, lang, mascot, onDone, onProgress, setPr
   }
 
   return (
-    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: mode === 'dots' ? 'minmax(120px, 18%) minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(150px, 18%)', gap: 16, paddingBottom: '4vh' }}>
-      {mode === 'dots' && <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}><Mascot char={mascot} expr="happy" anim="wave" size="min(190px, 28vh)" /></div>}
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: mode === 'dots' ? 'minmax(120px, 18%) minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(150px, 18%)', gap: 16, paddingBottom: '4cqh' }}>
+      {mode === 'dots' && <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}><Mascot char={mascot} expr="happy" anim="wave" size="min(190px, 28cqh)" /></div>}
       <div className="card" style={{ overflow: 'hidden', position: 'relative' }}>
         <canvas ref={cv} data-dots={E2E && mode === 'dots' && cv.current ? JSON.stringify(pts.map((_, k) => dotXY(k))) : undefined} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ width: '100%', height: '100%', display: 'block', touchAction: 'none' }} aria-label="canvas" />
         {saved && <div className="pill pop" style={{ position: 'absolute', top: 12, left: 12, background: '#BBF7D0' }}>{tr('saved', lang)}</div>}
@@ -131,7 +131,7 @@ export default function DrawGame({ game, lang, mascot, onDone, onProgress, setPr
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
             {PALETTE.map((p) => (
               <button key={p} aria-label={p} aria-pressed={color === p} onClick={() => setColor(p)}
-                style={{ height: 'clamp(40px, 7vh, 58px)', borderRadius: 16, border: color === p ? '5px solid var(--ink)' : '3px solid var(--ink)', background: p, boxShadow: color === p ? '0 0 0 4px var(--sun)' : 'none' }} />
+                style={{ height: 'clamp(40px, 7cqh, 58px)', borderRadius: 16, border: color === p ? '5px solid var(--ink)' : '3px solid var(--ink)', background: p, boxShadow: color === p ? '0 0 0 4px var(--sun)' : 'none' }} />
             ))}
           </div>
           <div className="seg" role="group" aria-label="brush">

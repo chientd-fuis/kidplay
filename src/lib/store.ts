@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import { col, Doc } from './db';
 import { today, nowHHMM } from './util';
 import { AGES } from './seed';
+import { BYPASS_LOGIN } from './auth';
 
 export const TEMPLATES = ['count', 'math', 'memory', 'pattern', 'trace', 'draw', 'choose'] as const;
 const PIN_MAX_FAILS = 3, PIN_LOCK_MS = 60_000;
@@ -172,7 +173,7 @@ export async function unlockChild(parentId: string, childId: string, pin: string
   const c = await children.findOne({ _id: childId, parentId });
   if (!c || !c.enabled) return { ok: false, error: 'closed' };
   if (c.pinLockedUntil > Date.now()) return { ok: false, error: 'locked', waitMs: c.pinLockedUntil - Date.now() };
-  if (!c.pinHash || await bcrypt.compare(String(pin || ''), c.pinHash)) {
+  if (BYPASS_LOGIN || !c.pinHash || await bcrypt.compare(String(pin || ''), c.pinHash)) {
     await children.updateOne({ _id: childId }, { $set: { pinFails: 0, pinLockedUntil: 0 } });
     return { ok: true };
   }

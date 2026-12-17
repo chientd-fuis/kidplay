@@ -20,6 +20,11 @@ export async function verify(token?: string) {
   if (!token) return null;
   try { return (await jwtVerify(token, secret())).payload as Record<string, any>; } catch { return null; }
 }
+// TEMPORARY: skip every sign-in (parent login, family device, child PIN) while the UI is being fixed.
+// Everyone acts as the owner account. Turn it off by setting KP_BYPASS_LOGIN=0, then remove this.
+export const BYPASS_LOGIN = process.env.KP_BYPASS_LOGIN !== '0';
+const BYPASS_PARENT = 'owner';
+
 export const cookieOpts = (maxAge: number) => ({ httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production' && !process.env.KP_INSECURE_COOKIES, path: '/', maxAge });
 
 // ---- parent
@@ -30,7 +35,8 @@ export async function setAdminSession(parentId: string, mustChange: boolean) {
 }
 export async function getAdminSession(): Promise<{ id: string; mustChange: boolean } | null> {
   const p = await verify((await cookies()).get(ADMIN_COOKIE)?.value);
-  return p ? { id: String(p.sub), mustChange: !!p.mc } : null;
+  if (p) return { id: String(p.sub), mustChange: BYPASS_LOGIN ? false : !!p.mc };
+  return BYPASS_LOGIN ? { id: BYPASS_PARENT, mustChange: false } : null;
 }
 export async function clearAdminSession() { (await cookies()).delete(ADMIN_COOKIE); }
 
@@ -40,7 +46,7 @@ export async function setFamilyDevice(parentId: string) {
 }
 export async function getFamilyDevice(): Promise<string | null> {
   const p = await verify((await cookies()).get(FAMILY_COOKIE)?.value);
-  return p ? String(p.pid) : null;
+  return p ? String(p.pid) : BYPASS_LOGIN ? BYPASS_PARENT : null;
 }
 export async function clearFamilyDevice() { (await cookies()).delete(FAMILY_COOKIE); }
 

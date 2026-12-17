@@ -105,7 +105,7 @@ function makeQuestion(c: any, lang: 'vi' | 'en'): Q {
 function Dice({ n }: { n: number }) {
   const spots: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   return (
-    <span style={{ display: 'inline-grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: 10, width: 'clamp(70px, 14vh, 110px)', height: 'clamp(70px, 14vh, 110px)', border: '5px solid var(--ink)', borderRadius: 18, background: '#FFF7ED' }}>
+    <span style={{ display: 'inline-grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: 10, width: 'clamp(70px, 14cqh, 110px)', height: 'clamp(70px, 14cqh, 110px)', border: '5px solid var(--ink)', borderRadius: 18, background: '#FFF7ED' }}>
       {Array.from({ length: 9 }, (_, i) => <span key={i} style={{ borderRadius: '50%', background: spots[n]?.includes(i) ? '#EF4444' : 'transparent' }} />)}
     </span>
   );
@@ -132,13 +132,13 @@ export default function MathGame({ game, lang, mascot, onDone, onProgress, setPr
     return () => clearInterval(id);
   }, [timed]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const groupSize = (n: number) => (n <= 3 ? 'clamp(56px, 11vh, 90px)' : 'clamp(40px, 8vh, 64px)');
+  const groupSize = (n: number) => (n <= 3 ? 'clamp(56px, 11cqh, 90px)' : 'clamp(40px, 8cqh, 64px)');
   const board = (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, width: '100%' }}>
       {timed && <span className="pill" style={{ background: left <= 10 ? '#FCA5A5' : '#fff' }}>{tr('secondsLeft', lang, { n: left })}</span>}
       {q.key && (
         <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-          {q.key.map((k) => <span key={k.c} className="row" style={{ gap: 2, border: '4px solid var(--tomato)', borderRadius: 18, padding: '0 12px 0 2px', background: '#fff' }}><Mascot char={k.c} anim={null} size="clamp(48px, 9vh, 72px)" /><Big>= {k.v}</Big></span>)}
+          {q.key.map((k) => <span key={k.c} className="row" style={{ gap: 2, border: '4px solid var(--tomato)', borderRadius: 18, padding: '0 12px 0 2px', background: '#fff' }}><Mascot char={k.c} anim={null} size="clamp(48px, 9cqh, 72px)" /><Big>= {k.v}</Big></span>)}
         </div>
       )}
       <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
@@ -146,7 +146,7 @@ export default function MathGame({ game, lang, mascot, onDone, onProgress, setPr
           if (p.t === 'n') return <Big key={i}>{p.v}</Big>;
           if (p.t === 'op') return <Big key={i} color="var(--tomato)">{p.v}</Big>;
           if (p.t === 'blank') return <span key={i} className={feedback === 'good' ? 'pop' : ''}>{feedback === 'good' ? <Big color="var(--green)">{q.answer}</Big> : <Blank />}</span>;
-          if (p.t === 'icon') return <Mascot key={i} char={p.c} anim={null} size="clamp(70px, 14vh, 110px)" />;
+          if (p.t === 'icon') return <Mascot key={i} char={p.c} anim={null} size="clamp(70px, 14cqh, 110px)" />;
           if (p.t === 'dice') return <Dice key={i} n={p.n} />;
           return (
             <span key={i} style={{ display: 'inline-flex', flexWrap: 'wrap', maxWidth: 'min(40%, 260px)', justifyContent: 'center', border: '4px solid #E5E7EB', borderRadius: 18, padding: 4 }}>

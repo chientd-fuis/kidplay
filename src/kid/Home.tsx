@@ -118,14 +118,14 @@ export default function Home(p: CommonProps & {
         </div>
       </div>
       <style>{`
-        .homegrid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 36%) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); }
-        .zone { margin: 0; font-size: clamp(32px, 5vh, 44px); line-height: 1; font-weight: 800; }
+        .homegrid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 36%) minmax(0, 1fr); gap: clamp(12px, 2cqw, 24px); }
+        .zone { margin: 0; font-size: clamp(32px, 5cqh, 44px); line-height: 1; font-weight: 800; }
         .learn { background: var(--blue); color: #fff; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
         .learn .zone { color: #fff; text-shadow: 0 3px 0 var(--blue-dark); }
         .lesson { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff; color: var(--ink); border: 4px solid var(--ink); border-radius: 24px; padding: 10px 14px; text-align: left; }
         .lesson.soft { background: #DBEAFE; padding: 6px 14px; }
         .lesson .tag { display: block; font-size: 14px; font-weight: 800; color: #1D4ED8; text-transform: uppercase; }
-        .lesson .ltitle { display: block; font-size: clamp(20px, 3.2vh, 26px); line-height: 1.1; font-weight: 800; }
+        .lesson .ltitle { display: block; font-size: clamp(20px, 3.2cqh, 26px); line-height: 1.1; font-weight: 800; }
         .playz { position: relative; background: var(--green-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
         .fchip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; font-weight: 800; font-size: 17px; }
         .fchip[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -133,22 +133,22 @@ export default function Home(p: CommonProps & {
         .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; background: #fff; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 #14532D; padding: 8px 8px 12px; overflow: hidden; }
         .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532D; }
         .tile .tbg { position: absolute; inset: 0 0 44% 0; }
-        .tile .tname { position: relative; font-size: clamp(18px, 2.6vh, 22px); font-weight: 800; line-height: 1.1; text-align: center; }
+        .tile .tname { position: relative; font-size: clamp(18px, 2.6cqh, 22px); font-weight: 800; line-height: 1.1; text-align: center; }
         .tile .badge { position: absolute; top: 8px; left: 8px; font-size: 13px; font-weight: 800; background: var(--ink); color: var(--sun); border-radius: 999px; padding: 2px 10px; }
         .lockover { position: absolute; inset: 0; border-radius: 24px; background: rgba(59,42,32,.72); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 800; text-align: center; padding: 24px; }
-        @media (max-height: 500px) {
+        @container kid (max-height: 500px) {
           .homegrid { grid-template-columns: minmax(200px, 30%) minmax(0, 1fr); gap: 10px; }
           .learn, .playz { padding: 10px 12px; gap: 8px; border-radius: 22px; box-shadow: 0 5px 0 var(--ink); }
-          .zone { font-size: 28px; }
+          .zone { font-size: 32px; }
           .lesson { padding: 6px 10px; border-radius: 18px; gap: 8px; }
-          .lesson .mascot { width: 52px !important; height: 52px !important; }
+          .lesson .mascot { width: 64px !important; height: 64px !important; }
           .lesson .tag, .lesson.soft { display: none; }
-          .lesson .ltitle { font-size: 18px; }
-          .fchip { min-height: 36px; padding: 0 10px; font-size: 14px; border-width: 2px; }
-          .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); grid-auto-rows: minmax(128px, 1fr); gap: 10px; }
+          .lesson .ltitle { font-size: 21px; }
+          .fchip { min-height: 40px; padding: 0 12px; font-size: 16px; border-width: 3px; }
+          .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); grid-auto-rows: minmax(150px, 1fr); gap: 10px; }
           .tile { border-radius: 18px; border-width: 3px; }
-          .tile .tname { font-size: 15px; }
-          .learn .btn { white-space: nowrap; font-size: 16px; padding: 0 12px; }
+          .tile .tname { font-size: 18px; }
+          .learn .btn { white-space: nowrap; font-size: 18px; padding: 0 14px; }
         }
       `}</style>
     </div>

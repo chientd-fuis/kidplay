@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { childForDevice } from '@/lib/store';
-import { getFamilyDevice, getKid } from '@/lib/auth';
+import { BYPASS_LOGIN, getFamilyDevice, getKid } from '@/lib/auth';
 import KidApp from '@/kid/KidApp';
 
 export const dynamic = 'force-dynamic';
@@ -12,5 +12,6 @@ export default async function KidPage({ params }: { params: Promise<{ id: string
   const child = await childForDevice(pid, id);
   if (!child || !child.enabled) redirect('/');
   const kid = await getKid();
-  return <KidApp child={child} unlocked={kid?.childId === id} />;
+  // With the temporary login bypass the PIN screen is skipped (KidApp unlocks with an empty PIN).
+  return <KidApp child={BYPASS_LOGIN ? { ...child, hasPin: false } : child} unlocked={kid?.childId === id} />;
 }

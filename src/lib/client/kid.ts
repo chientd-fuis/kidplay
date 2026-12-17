@@ -200,3 +200,28 @@ export const CHAR_NAMES: Record<string, Bi> = {
   'objects/mug': { vi: 'cái cốc', en: 'mugs' }, 'objects/book': { vi: 'quyển sách', en: 'books' }, 'objects/pencil': { vi: 'cái bút chì', en: 'pencils' }, 'objects/clock': { vi: 'cái đồng hồ', en: 'clocks' },
   'objects/backpack': { vi: 'cái ba lô', en: 'backpacks' }, 'objects/ball': { vi: 'quả bóng', en: 'balls' }, 'objects/milk': { vi: 'hộp sữa', en: 'milk cartons' }, 'objects/umbrella': { vi: 'cái ô', en: 'umbrellas' },
 };
+
+// ---------------------------------------------------------------- landscape
+// Children's screens are landscape. Where the browser allows it (Android), the first tap goes full screen and
+// locks the screen sideways; elsewhere (iPhone) the CSS in globals.css draws the screen turned 90°.
+export async function goLandscape() {
+  if (typeof window === 'undefined' || !matchMedia('(pointer: coarse)').matches) return;
+  const o: any = screen.orientation;
+  if (!o?.lock) return;
+  try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch {}
+  try { await o.lock('landscape'); } catch {}
+}
+// The parent area may be used upright again.
+export function releaseLandscape() {
+  if (typeof window === 'undefined') return;
+  try { (screen.orientation as any)?.unlock?.(); } catch {}
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+}
+
+// Pointer position inside an element, in the element's own (unturned) pixels, also when the screen is turned 90°.
+export function localXY(e: { clientX: number; clientY: number }, el: Element): [number, number] {
+  const r = el.getBoundingClientRect();
+  const box = el.closest('.kid');
+  const turned = !!box && getComputedStyle(box).transform !== 'none';
+  return turned ? [e.clientY - r.top, r.right - e.clientX] : [e.clientX - r.left, e.clientY - r.top];
+}

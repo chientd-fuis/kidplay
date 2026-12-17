@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Mascot from '@/components/Mascot';
 import Icon from '@/components/Icon';
-import { sfx, starsFor, tr } from '@/lib/client/kid';
+import { localXY, sfx, starsFor, tr } from '@/lib/client/kid';
 import type { GameProps } from '../types';
 
 const FONT = "800 {S}px 'Baloo 2', sans-serif";
@@ -69,7 +69,7 @@ export default function TraceGame({ game, lang, mascot, onDone, onProgress, setP
     return () => ro.disconnect();
   }, [ch, tick]);
 
-  const pos = (e: React.PointerEvent) => { const r = canvas.current!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as [number, number]; };
+  const pos = (e: React.PointerEvent) => localXY(e, canvas.current!);
   const mark = (x: number, y: number) => {
     const m = mask.current; if (!m) return;
     const gx = Math.floor(x / 4), gy = Math.floor(y / 4);
@@ -113,10 +113,10 @@ export default function TraceGame({ game, lang, mascot, onDone, onProgress, setP
   }
 
   return (
-    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: 'minmax(120px, 18%) minmax(0, 1fr) minmax(120px, 16%)', gap: 18, paddingBottom: '4vh' }}>
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: 'minmax(120px, 18%) minmax(0, 1fr) minmax(120px, 16%)', gap: 18, paddingBottom: '4cqh' }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
         {state !== 'draw' && <div className="card pop" style={{ padding: '6px 14px', fontSize: 22, fontWeight: 800, color: state === 'good' ? 'var(--green)' : '#B91C1C' }}>{state === 'good' ? tr('right', lang) : tr('tryAgain', lang)}</div>}
-        <Mascot char={mascot} expr={state === 'good' ? 'happy' : state === 'bad' ? 'wow' : 'smile'} anim={state === 'good' ? 'cheer' : 'idle'} size="min(190px, 28vh)" />
+        <Mascot char={mascot} expr={state === 'good' ? 'happy' : state === 'bad' ? 'wow' : 'smile'} anim={state === 'good' ? 'cheer' : 'idle'} size="min(190px, 28cqh)" />
       </div>
       <div className={'card ' + (state === 'bad' ? 'shake' : '')} style={{ position: 'relative', overflow: 'hidden', background: '#fff' }}>
         <canvas key={ch + tick} ref={canvas} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}

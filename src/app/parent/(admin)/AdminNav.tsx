@@ -1,10 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { releaseLandscape } from '@/lib/client/kid';
 
 export default function AdminNav({ name, email, hasPassword }: { name: string; email: string; hasPassword: boolean }) {
   const path = usePathname();
   const router = useRouter();
+  useEffect(() => releaseLandscape(), []); // the parent area may be used upright
   const links: [string, string, (p: string) => boolean][] = [
     ['/parent', 'Các bé', (p) => p === '/parent' || p.startsWith('/parent/children')],
     ['/parent/games', 'Thư viện game', (p) => p === '/parent/games' || /^\/parent\/games\/(?!new)/.test(p)],

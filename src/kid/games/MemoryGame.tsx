@@ -48,15 +48,15 @@ export default function MemoryGame({ game, lang, onDone, onProgress, setPrompt }
   const cols = cards.length <= 6 ? 3 : cards.length <= 8 ? 4 : cards.length <= 12 ? 4 : cards.length <= 16 ? 4 : 5;
   const rows = Math.ceil(cards.length / cols);
   return (
-    <div style={{ height: '100%', display: 'flex', justifyContent: 'center', paddingBottom: '3vh' }}>
-      <div style={{ height: '100%', aspectRatio: `${cols * 1.15} / ${rows}`, maxWidth: '100%', display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, gap: 'clamp(6px, 1.5vh, 14px)' }}>
+    <div style={{ height: '100%', display: 'flex', justifyContent: 'center', paddingBottom: '3cqh' }}>
+      <div style={{ height: '100%', aspectRatio: `${cols * 1.15} / ${rows}`, maxWidth: '100%', display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, gap: 'clamp(6px, 1.5cqh, 14px)' }}>
         {cards.map((card, i) => {
           const up = open.includes(i) || found.has(card.c);
           return (
             <button key={card.id} data-c={E2E ? card.c : undefined} onClick={() => flip(i)} aria-label={up ? card.c : 'Thẻ ' + (i + 1)}
               style={{ border: '4px solid var(--ink)', borderRadius: 22, boxShadow: '0 5px 0 var(--ink)', background: found.has(card.c) ? '#BBF7D0' : up ? '#fff' : 'var(--blue)', padding: 4,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform .25s', transform: up ? 'rotateY(0)' : 'rotateY(180deg)' }}>
-              {up ? <Mascot char={card.c} expr={found.has(card.c) ? 'happy' : 'smile'} anim={found.has(card.c) ? 'cheer' : null} size="90%" /> : <span style={{ fontSize: 'clamp(30px, 6vh, 50px)', fontWeight: 800, color: '#fff', transform: 'rotateY(180deg)' }}>?</span>}
+              {up ? <Mascot char={card.c} expr={found.has(card.c) ? 'happy' : 'smile'} anim={found.has(card.c) ? 'cheer' : null} size="90%" /> : <span style={{ fontSize: 'clamp(30px, 6cqh, 50px)', fontWeight: 800, color: '#fff', transform: 'rotateY(180deg)' }}>?</span>}
             </button>
           );
         })}

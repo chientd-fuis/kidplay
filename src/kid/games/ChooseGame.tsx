@@ -18,7 +18,7 @@ export default function ChooseGame({ game, lang, mascot, onDone, onProgress, set
     if (custom.length) {
       const r = custom[round];
       return {
-        prompt: bi(r.prompt, lang), show: r.image ? <Mascot char={r.image} anim="idle" size="min(260px, 40vh)" /> : null,
+        prompt: bi(r.prompt, lang), show: r.image ? <Mascot char={r.image} anim="idle" size="min(260px, 40cqh)" /> : null,
         options: shuffle<any>((r.options || []).map((o: any, i: number) => ({ key: String(i), label: o.text ? bi(typeof o.text === 'string' ? { vi: o.text, en: o.text } : o.text, lang) : undefined, char: o.char || null, ok: !!o.correct }))),
       };
     }
@@ -28,7 +28,7 @@ export default function ChooseGame({ game, lang, mascot, onDone, onProgress, set
       const all = shuffle(Array.from({ length: max + 1 }, (_, i) => i)).slice(0, n);
       const target = pick(all);
       return {
-        prompt: tr('findNumber', lang, { x: target }), show: <span style={{ fontSize: 'clamp(30px, 6vh, 50px)', fontWeight: 800 }}>{tr('findNumber', lang, { x: '' })}</span>,
+        prompt: tr('findNumber', lang, { x: target }), show: <span style={{ fontSize: 'clamp(30px, 6cqh, 50px)', fontWeight: 800 }}>{tr('findNumber', lang, { x: '' })}</span>,
         options: all.map((v) => ({ key: String(v), label: String(v), char: numberChar(v), ok: v === target })),
       };
     }
@@ -49,8 +49,8 @@ export default function ChooseGame({ game, lang, mascot, onDone, onProgress, set
   // Characters as big tappable cards across the board.
   const tiles = q.options.some((o: any) => o.char);
   return tiles ? (
-    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: `minmax(120px, 20%) repeat(${q.options.length}, minmax(0, 1fr))`, gap: 'clamp(10px, 2vw, 22px)', alignItems: 'center', paddingBottom: '4vh' }}>
-      <Mascot char={mascot} expr={feedback === 'good' ? 'happy' : feedback === 'bad' ? 'wow' : 'smile'} anim={feedback === 'good' ? 'jump' : 'idle'} size="min(200px, 30vh)" />
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: `minmax(120px, 20%) repeat(${q.options.length}, minmax(0, 1fr))`, gap: 'clamp(10px, 2cqw, 22px)', alignItems: 'center', paddingBottom: '4cqh' }}>
+      <Mascot char={mascot} expr={feedback === 'good' ? 'happy' : feedback === 'bad' ? 'wow' : 'smile'} anim={feedback === 'good' ? 'jump' : 'idle'} size="min(200px, 30cqh)" />
       {q.options.map((o: any) => (
         <button key={o.key} data-ok={E2E ? String(o.ok) : undefined} onClick={() => { setPicked(o.key); answer(o.ok); }} className={'card ' + (picked === o.key && !o.ok ? 'shake' : '')} aria-label={o.label || o.key}
           style={{ height: '80%', background: picked === o.key ? (o.ok ? '#BBF7D0' : '#FECACA') : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8 }}>

@@ -26,7 +26,7 @@ export default function CountGame({ game, lang, mascot, onDone, onProgress, setP
   useEffect(() => { setPicked(null); setPrompt(tr('howMany', lang, { x: bi(CHAR_NAMES[q.ch] || { vi: tr('things', 'vi'), en: tr('things', 'en') }, lang) })); }, [q, lang, setPrompt]);
   useEffect(() => { onProgress(0, total); }, [onProgress, total]);
 
-  const size = q.n <= 3 ? 'clamp(90px, 20vh, 150px)' : q.n <= 6 ? 'clamp(80px, 16vh, 124px)' : 'clamp(64px, 12vh, 96px)';
+  const size = q.n <= 3 ? 'clamp(90px, 20cqh, 150px)' : q.n <= 6 ? 'clamp(80px, 16cqh, 124px)' : 'clamp(64px, 12cqh, 96px)';
   return (
     <QuizLayout mascot={mascot} feedback={feedback} bubble={feedback === 'good' ? `${tr('right', lang)} ${q.n}` : tr('tryAgain', lang)}
       board={Array.from({ length: q.n }, (_, i) => <Mascot key={round + '-' + i} char={q.ch} expr={feedback === 'good' ? 'happy' : 'smile'} anim={feedback === 'good' ? 'jump' : null} size={size} />)}

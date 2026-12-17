@@ -1,7 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Mascot from '@/components/Mascot';
+import { releaseLandscape } from '@/lib/client/kid';
 
 const GERR: Record<string, string> = {
   'google-off': 'Đăng nhập Google chưa được bật trên máy chủ (thiếu GOOGLE_CLIENT_ID).',
@@ -12,6 +13,7 @@ const GERR: Record<string, string> = {
 
 export default function LoginForm({ google, error }: { google: boolean; error: string }) {
   const router = useRouter();
+  useEffect(() => releaseLandscape(), []);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {

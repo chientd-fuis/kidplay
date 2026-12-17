@@ -33,13 +33,13 @@ export default function PatternGame({ game, lang, mascot, onDone, onProgress, se
   useEffect(() => { setPicked(null); setPrompt(tr('whatNext', lang)); }, [q, lang, setPrompt]);
   useEffect(() => { onProgress(0, total); }, [onProgress, total]);
 
-  const item = (v: string, key: any, size = 'clamp(52px, 10vh, 84px)') => colors
+  const item = (v: string, key: any, size = 'clamp(52px, 10cqh, 84px)') => colors
     ? <span key={key} style={{ width: size, height: size, borderRadius: '50%', background: v, border: '4px solid var(--ink)', boxShadow: 'inset 0 -8px 0 rgba(0,0,0,.15)', display: 'inline-block' }} />
     : <Mascot key={key} char={v} anim={null} size={size} />;
 
   return (
     <QuizLayout mascot={mascot} feedback={feedback} bubble={feedback === 'good' ? tr('right', lang) : tr('tryAgain', lang)}
       board={<div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>{q.shown.map((v, i) => item(v, i))}{feedback === 'good' ? <span className="pop">{item(q.ans, 'a')}</span> : <Blank />}</div>}
-      options={<Options options={q.opts.map((o, i) => ({ key: o + i, label: item(o, i, 'clamp(56px, 12vh, 96px)'), ok: o === q.ans }))} picked={picked} onPick={(o) => { setPicked(o.key); answer(o.ok); }} />} />
+      options={<Options options={q.opts.map((o, i) => ({ key: o + i, label: item(o, i, 'clamp(56px, 12cqh, 96px)'), ok: o === q.ans }))} picked={picked} onPick={(o) => { setPicked(o.key); answer(o.ok); }} />} />
   );
 }

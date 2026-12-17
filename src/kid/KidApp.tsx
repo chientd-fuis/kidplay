@@ -11,7 +11,7 @@ import GameHost from './GameHost';
 import Reward from './Reward';
 import Mascot from '@/components/Mascot';
 import { useLang, useServiceWorker } from '@/components/useLang';
-import { AGE_LOOK, charUrl, charsInConfig, loadSvg, preload, speak, tr, unlockAudio, Expr } from '@/lib/client/kid';
+import { AGE_LOOK, charUrl, charsInConfig, goLandscape, loadSvg, preload, speak, tr, unlockAudio, Expr } from '@/lib/client/kid';
 import type { Bundle, GameInfo, Result } from './types';
 
 type Phase = 'pin' | 'loading' | 'home' | 'map' | 'game' | 'reward' | 'timeup' | 'closed' | 'error';
@@ -53,7 +53,7 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
   useEffect(() => {
     const onHide = () => flush(true);
     const onVis = () => { if (document.visibilityState === 'hidden') onHide(); };
-    const onTouch = () => unlockAudio(); // iOS: sound only works after the first touch
+    const onTouch = () => { unlockAudio(); goLandscape(); }; // iOS: sound only works after the first touch; Android: lock sideways
     window.addEventListener('pagehide', onHide);
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pointerdown', onTouch, { once: true });
@@ -150,7 +150,7 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
             <>
               <Mascot char={look.char} expr="happy" anim="run" size={220} />
               <h1>{tr('loading', lang)}</h1>
-              <div className="bar" style={{ width: 'min(520px, 80vw)' }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: pct + '%' }} /></div>
+              <div className="bar" style={{ width: 'min(520px, 80cqw)' }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: pct + '%' }} /></div>
               <p className="sub">{pct}%</p>
             </>
           )}
@@ -173,7 +173,7 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
       {(phase === 'timeup' || phase === 'closed') && (
         <div className="kid" style={{ background: '#1E3A8A', color: '#fff' }}>
           <div className="kid-page" style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-            <Mascot char={look.char} expr="happy" anim="sleep" size="min(300px, 45vh)" />
+            <Mascot char={look.char} expr="happy" anim="sleep" size="min(300px, 45cqh)" />
             <h1 style={{ color: '#fff' }}>{phase === 'timeup' ? tr('timeUp', lang) : tr('closedHours', lang)}</h1>
             <p className="sub" style={{ color: '#DBEAFE' }}>{phase === 'timeup' ? tr('seeTomorrow', lang) : tr('openAt', lang, { t: bundle.settings.from })}</p>
             <button className="btn sun" onClick={leave}>{tr('home', lang)}</button>
@@ -183,13 +183,12 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
       {restEyes && (
         <div className="kid" style={{ background: 'rgba(30,58,138,.92)', zIndex: 40, color: '#fff' }}>
           <div className="kid-page" style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-            <Mascot char={look.char} expr="happy" anim="sleep" size="min(280px, 40vh)" />
+            <Mascot char={look.char} expr="happy" anim="sleep" size="min(280px, 40cqh)" />
             <h1 style={{ color: '#fff' }}>{tr('restEyes', lang)}</h1>
             <RestButton lang={lang} onDone={() => setRestEyes(false)} />
           </div>
         </div>
       )}
-      <div className="rotate"><Mascot char={look.char} expr="wow" size={160} />Xoay ngang máy nhé! · Turn your device sideways</div>
     </>
   );
 }

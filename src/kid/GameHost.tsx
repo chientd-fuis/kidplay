@@ -34,7 +34,7 @@ export default function GameHost({ game, lang, mascot, stars, say, onDone, onExi
         </div>
         <div className="row" style={{ justifyContent: 'center', minHeight: 60 }}>
           <button className="btn round sun" aria-label="Nghe lại" onClick={() => say(prompt || bi(game.title, lang))}><Icon name="sound" /></button>
-          <h1 style={{ fontSize: 'clamp(26px, 5vh, 44px)', textAlign: 'center' }}>{prompt || bi(game.title, lang)}</h1>
+          <h1 style={{ fontSize: 'clamp(26px, 5cqh, 44px)', textAlign: 'center' }}>{prompt || bi(game.title, lang)}</h1>
         </div>
         <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
           {Game ? <Game key={game.id} game={game} lang={lang} mascot={mascot} onDone={done} onProgress={onProgress} say={say} setPrompt={setPrompt} /> : <p>Unknown game</p>}
