@@ -22,7 +22,16 @@ export default function RiddleGame({ game, lang, mascot, onDone, onProgress, set
   const nOpt = Math.max(2, Math.min(4, c.options || 4));
   const { round, feedback, answer } = useRounds(total, onProgress, onDone, starsFor);
   const [picked, setPicked] = useState<string | null>(null);
-  const order = useMemo(() => { const o: Riddle[] = []; while (o.length < total) o.push(...shuffle(set)); return o; }, [set, total]);
+  // Different answers first: with many riddles per animal, a game should not ask about the cat twice.
+  const order = useMemo(() => {
+    const o: Riddle[] = [];
+    while (o.length < total) {
+      const seen = new Set<string>(), first: Riddle[] = [], later: Riddle[] = [];
+      for (const r of shuffle(set)) (seen.has(r.a) ? later : (seen.add(r.a), first)).push(r);
+      o.push(...first, ...later);
+    }
+    return o;
+  }, [set, total]);
 
   const q = useMemo(() => {
     const r = order[round];

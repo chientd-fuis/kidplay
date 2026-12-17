@@ -73,8 +73,11 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 }
 export function speak(text: string, lang: Lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text) return;
-  const u = new SpeechSynthesisUtterance(text);
+  // A question mark makes the voice lift the last word, which bends its tone: "gì?" comes out as "gi".
+  // Vietnamese tones carry the meaning, so questions are read flat, like a teacher asking.
+  const u = new SpeechSynthesisUtterance(lang === 'vi' ? text.replace(/\s*\?/g, '.') : text);
   u.lang = lang === 'vi' ? 'vi-VN' : 'en-US';
+  if (!voices.length) voices = window.speechSynthesis.getVoices(); // the list may arrive after the first word
   const v = voices.find((x) => x.lang.toLowerCase().startsWith(lang === 'vi' ? 'vi' : 'en'));
   if (v) u.voice = v;
   else if (lang === 'vi' && voices.length) return; // no Vietnamese voice on this device: stay silent rather than garble
