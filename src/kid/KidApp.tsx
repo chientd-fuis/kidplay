@@ -10,6 +10,7 @@ import LearnMap from './LearnMap';
 import GameHost from './GameHost';
 import Reward from './Reward';
 import Mascot from '@/components/Mascot';
+import CuteLoader from '@/components/CuteLoader';
 import { useLang, useServiceWorker } from '@/components/useLang';
 import { AGE_LOOK, charUrl, charsInConfig, goLandscape, loadSvg, preload, speak, tr, unlockAudio, Expr } from '@/lib/client/kid';
 import type { Bundle, GameInfo, Result } from './types';
@@ -136,24 +137,16 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
   // ---------------------------------------------------------------- screens
   if (phase === 'pin') return <PinPad child={child} lang={lang} onOk={() => setPhase('loading')} />;
 
-  if (phase === 'loading' || !bundle) {
+  if (phase === 'loading' || (!bundle && phase !== 'error')) {
+    return <CuteLoader upright={false} pct={pct} char={look.char} text={tr('loading', lang)} />;
+  }
+  if (!bundle) {
     return (
       <div className="kid" style={{ background: look.bg }}>
         <div className="kid-page" style={{ alignItems: 'center', justifyContent: 'center' }}>
-          {phase === 'error' ? (
-            <>
-              <Mascot char={look.char} expr="wow" anim="idle" size={220} />
-              <h1>{lang === 'vi' ? 'Ối, chưa tải được!' : 'Oops, could not load!'}</h1>
-              <button className="btn sun" onClick={() => setPhase('loading')}>{lang === 'vi' ? 'Thử lại' : 'Try again'}</button>
-            </>
-          ) : (
-            <>
-              <Mascot char={look.char} expr="happy" anim="run" size={220} />
-              <h1>{tr('loading', lang)}</h1>
-              <div className="bar" style={{ width: 'min(520px, 80cqw)' }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: pct + '%' }} /></div>
-              <p className="sub">{pct}%</p>
-            </>
-          )}
+          <Mascot char={look.char} expr="wow" anim="idle" size={220} />
+          <h1>{lang === 'vi' ? 'Ối, chưa tải được!' : 'Oops, could not load!'}</h1>
+          <button className="btn sun" onClick={() => setPhase('loading')}>{lang === 'vi' ? 'Thử lại' : 'Try again'}</button>
         </div>
       </div>
     );
