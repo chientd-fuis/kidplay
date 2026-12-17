@@ -46,7 +46,7 @@ export default function Home(p: CommonProps & {
 }) {
   const { lang, bundle } = p;
   const [filter, setFilter] = useState('all');
-  const subjects = ['all', ...new Set(bundle.games.map((g) => g.subject))].slice(0, 5);
+  const subjects = ['all', ...new Set(bundle.games.map((g) => g.subject))];
   const games = bundle.games.filter((g) => filter === 'all' || g.subject === filter);
   const locked = bundle.settings.learnFirst && bundle.lessons.length > 0 && p.lessonsToday < 1;
   const done = bundle.lessons.filter((l) => p.progress[l.id]?.done);
@@ -96,7 +96,7 @@ export default function Home(p: CommonProps & {
           <section aria-label={tr('play', lang)} className="card playz">
             <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
               <h2 className="zone" style={{ color: '#14532D' }}>{tr('play', lang)}</h2>
-              <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+              <div className="row fchips" style={{ gap: 6 }}>
                 {subjects.map((s) => (
                   <button key={s} className="fchip" aria-pressed={filter === s} onClick={() => setFilter(s)}>{tr(s as any, lang)}</button>
                 ))}
@@ -129,7 +129,8 @@ export default function Home(p: CommonProps & {
         .lesson .tag { display: block; font-size: 14px; font-weight: 800; color: #1D4ED8; text-transform: uppercase; }
         .lesson .ltitle { display: block; font-size: clamp(20px, 3.2cqh, 26px); line-height: 1.1; font-weight: 800; }
         .playz { position: relative; background: var(--green-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-        .fchip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; font-weight: 800; font-size: 17px; }
+        .fchips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+        .fchip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; font-weight: 800; font-size: 17px; }
         .fchip[aria-pressed="true"] { background: var(--ink); color: #fff; }
         .tiles { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); grid-auto-rows: minmax(190px, 1fr); gap: 14px; padding: 2px 2px 10px; }
         .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; background: #fff; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 #14532D; padding: 8px 8px 12px; overflow: hidden; }

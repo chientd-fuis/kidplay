@@ -1,7 +1,7 @@
 // Built-in games and lessons, created on first start. Parents can edit, hide or copy them.
 // Characters are referenced as "<category>/<id>" from public/kidplay/manifest.json.
-export type Template = 'count' | 'math' | 'memory' | 'pattern' | 'trace' | 'draw' | 'choose' | 'viet';
-export type Subject = 'math' | 'reading' | 'writing' | 'drawing' | 'logic';
+export type Template = 'count' | 'math' | 'memory' | 'pattern' | 'trace' | 'draw' | 'choose' | 'viet' | 'shadow' | 'riddle' | 'jigsaw' | 'shapes' | 'road';
+export type Subject = 'math' | 'reading' | 'writing' | 'drawing' | 'logic' | 'riddle' | 'life';
 
 export interface GameSeed {
   key: string;
@@ -61,6 +61,15 @@ export const CATALOG: GameSeed[] = [
   G('mental-60', t('Thử thách tính nhẩm', 'Mental maths sprint'), 'math', { mode: 'equation', range: 100, ops: ['+', '-', '×'], carry: true, rounds: 15, timer: 60 }, 'heroes/bolt', 'math', [9, 10]),
   G('hidden-number', t('Tìm số ẩn', 'Mystery number'), 'math', { mode: 'missing', range: 20, ops: ['+', '-'], rounds: 8, icons: ['objects/milk', 'objects/umbrella', 'objects/clock'] }, 'objects/clock', 'math', [7, 8, 9, 10]),
 
+  G('shadow', t('Bóng của ai?', 'Whose shadow?'), 'shadow', { rounds: 6, options: 3 }, 'animals/lion', 'logic', [3, 4, 5, 6, 7]),
+  G('jigsaw', t('Ghép tranh', 'Jigsaw'), 'jigsaw', { cols: 2, rows: 2, pictures: 2, hint: true }, 'animals/panda', 'logic', [3, 4, 5, 6, 7, 8, 9, 10]),
+  G('shapes', t('Xếp hình', 'Shape sorter'), 'shapes', { waves: 3 }, 'heroes/star-kid', 'logic', [3, 4, 5, 6, 7, 8]),
+  G('road-bike', t('Đạp xe an toàn', 'Safe cycling'), 'road', { vehicle: 'bike', lights: 2, speed: 8, gap: 26 }, 'heroes/leafy', 'life', [4, 5, 6, 7, 8, 9, 10]),
+  G('road-car', t('Lái ô tô an toàn', 'Safe driving'), 'road', { vehicle: 'car', lights: 2, speed: 12, gap: 24 }, 'heroes/bolt', 'life', [5, 6, 7, 8, 9, 10]),
+  G('riddle-animals', t('Đố vui con vật', 'Animal riddles'), 'riddle', { kinds: ['animals'], rounds: 5, options: 4 }, 'animals/fox', 'riddle', [4, 5, 6, 7, 8, 9, 10]),
+  G('riddle-fruits', t('Đố vui trái cây', 'Fruit riddles'), 'riddle', { kinds: ['fruits'], rounds: 5, options: 4 }, 'fruits/pineapple', 'riddle', [4, 5, 6, 7, 8, 9, 10]),
+  G('riddle-objects', t('Đố vui đồ vật', 'Object riddles'), 'riddle', { kinds: ['objects'], rounds: 5, options: 4 }, 'objects/umbrella', 'riddle', [4, 5, 6, 7, 8, 9, 10]),
+  G('riddle-mix', t('Câu đố dân gian', 'Folk riddles'), 'riddle', { rounds: 6, options: 4, hard: true }, 'heroes/moonlight', 'riddle', [6, 7, 8, 9, 10]),
   // ---------------- lessons (Học), in order per subject
   L('l-num-1-5', t('Số 1 đến 5', 'Numbers 1 to 5'), 'choose', { auto: 'number', max: 5, rounds: 5, options: 3 }, 'numbers/3', 'math', [3, 4], t('Làm quen với số', 'Meet the numbers')),
   L('l-count-5', t('Đếm đến 5', 'Count to 5'), 'count', { items: FRUITS, min: 1, max: 5, rounds: 5, options: 3 }, 'fruits/orange', 'math', [3, 4], t('Làm quen với số', 'Meet the numbers')),

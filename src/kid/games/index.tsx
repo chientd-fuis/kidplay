@@ -8,6 +8,11 @@ import TraceGame from './TraceGame';
 import DrawGame from './DrawGame';
 import ChooseGame from './ChooseGame';
 import VietGame from './VietGame';
+import ShadowGame from './ShadowGame';
+import RiddleGame from './RiddleGame';
+import JigsawGame from './JigsawGame';
+import ShapesGame from './ShapesGame';
+import RoadGame from './RoadGame';
 
 // One component per template. A new template = one file here + one form in the parent area.
 export const GAMES: Record<string, ComponentType<GameProps>> = {
@@ -19,4 +24,9 @@ export const GAMES: Record<string, ComponentType<GameProps>> = {
   draw: DrawGame,
   choose: ChooseGame,
   viet: VietGame,
+  shadow: ShadowGame,
+  riddle: RiddleGame,
+  jigsaw: JigsawGame,
+  shapes: ShapesGame,
+  road: RoadGame,
 };

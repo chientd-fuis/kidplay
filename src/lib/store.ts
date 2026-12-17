@@ -7,7 +7,7 @@ import { today, nowHHMM } from './util';
 import { AGES } from './seed';
 import { BYPASS_LOGIN } from './auth';
 
-export const TEMPLATES = ['count', 'math', 'memory', 'pattern', 'trace', 'draw', 'choose', 'viet'] as const;
+export const TEMPLATES = ['count', 'math', 'memory', 'pattern', 'trace', 'draw', 'choose', 'viet', 'shadow', 'riddle', 'jigsaw', 'shapes', 'road'] as const;
 const PIN_MAX_FAILS = 3, PIN_LOCK_MS = 60_000;
 const ADMIN_MAX_FAILS = 5, ADMIN_LOCK_MS = 5 * 60_000;
 const DUMMY_HASH = bcrypt.hashSync('not-a-password', 10); // equal timing for unknown usernames
@@ -267,7 +267,7 @@ function cleanGame(p: Record<string, any>) {
       title, template: p.template, config: p.config,
       thumb: CHAR_RE.test(p.thumb || '') ? p.thumb : 'animals/cat',
       kind: p.kind === 'lesson' ? 'lesson' : 'game',
-      subject: ['math', 'reading', 'writing', 'drawing', 'logic'].includes(p.subject) ? p.subject : 'logic',
+      subject: ['math', 'reading', 'writing', 'drawing', 'logic', 'riddle', 'life'].includes(p.subject) ? p.subject : 'logic',
       unit: p.unit?.vi ? { vi: String(p.unit.vi).slice(0, 60), en: String(p.unit.en || p.unit.vi).slice(0, 60) } : null,
       defaultAges: Array.isArray(p.defaultAges) ? p.defaultAges.map(Number).filter((a: number) => AGES.includes(a)) : [],
       hidden: !!p.hidden,

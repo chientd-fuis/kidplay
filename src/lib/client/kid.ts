@@ -136,7 +136,7 @@ const W = {
   learnFirst: ['Học xong bài hôm nay để mở khu Chơi nhé', 'Finish today’s lesson to open Play'],
   parentMade: ['Bố mẹ tạo', 'From mum & dad'],
   all: ['Tất cả', 'All'],
-  math: ['Số', 'Numbers'], reading: ['Chữ', 'Letters'], writing: ['Viết', 'Writing'], drawing: ['Vẽ', 'Drawing'], logic: ['Tư duy', 'Thinking'],
+  math: ['Số', 'Numbers'], reading: ['Chữ', 'Letters'], writing: ['Viết', 'Writing'], drawing: ['Vẽ', 'Drawing'], logic: ['Tư duy', 'Thinking'], riddle: ['Đố vui', 'Riddles'], life: ['An toàn', 'Safety'],
   start: ['Bắt đầu', 'Start'],
   great: ['Giỏi quá!', 'Great job!'],
   goodTry: ['Cố gắng lắm!', 'Good try!'],

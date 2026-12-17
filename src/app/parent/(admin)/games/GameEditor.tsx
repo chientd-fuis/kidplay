@@ -14,6 +14,11 @@ const TEMPLATES = [
   { id: 'pattern', name: 'Quy luật', desc: 'Màu hoặc nhân vật lặp theo quy luật, bé chọn cái tiếp theo.', ages: '4–10 tuổi', thumb: 'fruits/grape' },
   { id: 'trace', name: 'Tập viết', desc: 'Gõ chữ, số hoặc từ; app tạo bài tô theo nét và chấm điểm.', ages: '3–8 tuổi', thumb: 'objects/pencil' },
   { id: 'viet', name: 'Tiếng Việt', desc: 'Âm ghép, vần, dấu thanh, ghép âm, đánh vần: gõ các tiếng, app tự tách âm đầu, vần, dấu.', ages: '5–7 tuổi', thumb: 'letters/a' },
+  { id: 'shadow', name: 'Bóng của ai', desc: 'Bé tìm cái bóng đúng của con vật, trái cây, đồ vật.', ages: '3–7 tuổi', thumb: 'animals/lion' },
+  { id: 'riddle', name: 'Câu đố dân gian', desc: 'App đọc câu đố, bé chọn 1 trong 4 hình.', ages: '4–10 tuổi', thumb: 'animals/fox' },
+  { id: 'jigsaw', name: 'Ghép tranh', desc: 'Kéo các mảnh ghép vào đúng chỗ, càng lên màn càng nhiều mảnh.', ages: '3–10 tuổi', thumb: 'animals/panda' },
+  { id: 'shapes', name: 'Xếp hình', desc: 'Kéo hình vào đúng lỗ; xong 3 hình lại có 3 hình mới.', ages: '3–8 tuổi', thumb: 'objects/ball' },
+  { id: 'road', name: 'Đường an toàn 3D', desc: 'Đạp xe hoặc lái ô tô 3 làn, tránh vật cản, dừng khi đèn đỏ.', ages: '4–10 tuổi', thumb: 'heroes/bolt' },
   { id: 'draw', name: 'Vẽ', desc: 'Vẽ tự do, vẽ đối xứng hoặc nối chấm thành hình.', ages: '3–10 tuổi', thumb: 'objects/book' },
 ];
 const DEFAULTS: Record<string, any> = {
@@ -24,6 +29,11 @@ const DEFAULTS: Record<string, any> = {
   trace: { chars: ['A', 'B', 'C'], rounds: 3 },
   draw: { mode: 'free', shapes: ['star', 'heart', 'house', 'fish'] },
   choose: { auto: 'letter', letters: '', rounds: 6, options: 3 },
+  shadow: { rounds: 6, options: 3 },
+  riddle: { rounds: 5, options: 4, kinds: ['animals', 'fruits', 'objects'] },
+  jigsaw: { cols: 2, rows: 2, pictures: 2, hint: true },
+  shapes: { waves: 3, shapes: ['circle', 'square', 'triangle', 'rect', 'star', 'heart'] },
+  road: { vehicle: 'car', lights: 2, speed: 12, gap: 24, yellow: false },
   viet: { mode: 'spell', words: ['ba', 'bà', 'mẹ', 'chó', 'nhà'], items: [], part: 'onset', rounds: 6, options: 3 },
 };
 const MATH_MODES = [
@@ -155,7 +165,7 @@ export default function GameEditor({ initial, startTemplate, kids, owner }: { in
           </div>
           <div className="row" style={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <div className="field"><span className="lbl">Nằm ở khu</span><Chips options={[['game', 'Chơi'], ['lesson', 'Học (bài học)']]} value={kind} onChange={setKind} /></div>
-            <div className="field"><span className="lbl">Môn</span><Chips options={[['math', 'Số và Toán'], ['reading', 'Chữ và Đọc'], ['writing', 'Tập viết'], ['drawing', 'Vẽ'], ['logic', 'Tư duy']]} value={subject} onChange={setSubject} /></div>
+            <div className="field"><span className="lbl">Môn</span><Chips options={[['math', 'Số và Toán'], ['reading', 'Chữ và Đọc'], ['writing', 'Tập viết'], ['drawing', 'Vẽ'], ['logic', 'Tư duy'], ['riddle', 'Đố vui'], ['life', 'An toàn']]} value={subject} onChange={setSubject} /></div>
           </div>
           {kind === 'lesson' && (
             <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -226,6 +236,27 @@ export default function GameEditor({ initial, startTemplate, kids, owner }: { in
             {config.mode === 'dots' && <div className="field"><span className="lbl">Hình nối chấm</span><Chips multi options={[['star', 'Ngôi sao'], ['heart', 'Trái tim'], ['house', 'Ngôi nhà'], ['fish', 'Con cá']]} value={config.shapes} onChange={(v) => v.length && set('shapes', v)} /></div>}
           </>}
 
+          {template === 'shadow' && <div className="row" style={{ flexWrap: 'wrap' }}>
+            <Num label="Số câu" value={config.rounds} onChange={(v: number) => set('rounds', v)} min={3} max={12} />
+            <Num label="Số bóng để chọn" value={config.options} onChange={(v: number) => set('options', v)} min={2} max={4} />
+          </div>}
+          {template === 'riddle' && <>
+            <div className="field"><span className="lbl">Câu đố về</span><Chips multi options={[['animals', 'Con vật'], ['fruits', 'Trái cây'], ['objects', 'Đồ vật']]} value={config.kinds || ['animals', 'fruits', 'objects']} onChange={(v) => v.length && set('kinds', v)} /></div>
+            <Num label="Số câu đố" value={config.rounds} onChange={(v: number) => set('rounds', v)} min={3} max={12} />
+          </>}
+          {template === 'jigsaw' && <div className="row" style={{ flexWrap: 'wrap' }}>
+            <Num label="Số cột" value={config.cols} onChange={(v: number) => set('cols', v)} min={2} max={6} />
+            <Num label="Số hàng" value={config.rows} onChange={(v: number) => set('rows', v)} min={2} max={5} />
+            <Num label="Số bức tranh" value={config.pictures} onChange={(v: number) => set('pictures', v)} min={1} max={4} />
+          </div>}
+          {template === 'shapes' && <Num label="Số lượt (mỗi lượt 3 hình)" value={config.waves} onChange={(v: number) => set('waves', v)} min={1} max={8} />}
+          {template === 'road' && <>
+            <div className="field"><span className="lbl">Phương tiện</span><Chips options={[['bike', 'Xe đạp'], ['car', 'Ô tô']]} value={config.vehicle} onChange={(v) => set('vehicle', v)} /></div>
+            <div className="row" style={{ flexWrap: 'wrap' }}>
+              <Num label="Số đèn giao thông" value={config.lights} onChange={(v: number) => set('lights', v)} min={1} max={8} />
+              <Num label="Tốc độ" value={config.speed} onChange={(v: number) => set('speed', v)} min={5} max={24} />
+            </div>
+          </>}
           {template === 'choose' && <ChooseEditor config={config} setConfig={setConfig} />}
 
           {template === 'viet' && <>

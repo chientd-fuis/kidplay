@@ -4,6 +4,8 @@
 // Lessons (Học) keep their fixed content: they follow the school order instead.
 import type { GameInfo } from './types';
 import { VI_ALPHABET } from './games/shared';
+import { SHADOW_POOL } from './games/ShadowGame';
+import { RIDDLE_CHARS } from './riddles';
 
 export const PASS_STARS = 2; // same rule as the server (lib/store.ts)
 export const MAX_LEVEL = 50;
@@ -12,6 +14,8 @@ const FRUITS = ['fruits/apple', 'fruits/orange', 'fruits/strawberry', 'fruits/pe
 const ANIMALS = ['animals/cat', 'animals/dog', 'animals/bunny', 'animals/bear', 'animals/pig', 'animals/chick', 'animals/frog', 'animals/panda', 'animals/fox', 'animals/lion'];
 const OBJECTS = ['objects/mug', 'objects/book', 'objects/pencil', 'objects/clock', 'objects/backpack', 'objects/ball', 'objects/milk', 'objects/umbrella'];
 const THEMES = [FRUITS, ANIMALS, OBJECTS];
+const JIGSAW_SIZES = [[2, 2], [3, 2], [3, 3], [4, 3], [4, 4], [5, 4], [6, 4], [6, 5]];
+const SHAPE_STEPS = [['circle', 'square', 'triangle', 'rect', 'star', 'heart'], ['diamond', 'oval', 'half'], ['hexagon', 'pentagon', 'moon', 'cross'], ['arrow', 'trapezoid']];
 const PATTERNS = ['AB', 'AAB', 'ABB', 'ABC', 'AABB', 'ABCD', 'AABC', 'ABAC'];
 
 const cap = (v: number, max: number) => Math.min(max, Math.max(0, Math.round(v)));
@@ -65,6 +69,48 @@ export function levelConfig(g: GameInfo, level: number): Record<string, any> {
       }
       break;
     }
+    case 'shadow': {
+      c.options = 4;
+      c.reverse = true; // every other round: here is the shadow, whose is it?
+      c.sameKind = L >= 2; // animals among animals look more alike
+      c.mirror = L >= 4; // the shadow faces the other way
+      c.rounds = more(c.rounds || 6, 2, 10);
+      break;
+    }
+    case 'riddle': {
+      c.options = 4;
+      c.hard = true;
+      c.sameKind = L >= 2;
+      c.rounds = more(c.rounds || 5, 2, 10);
+      break;
+    }
+    case 'jigsaw': {
+      const base = Math.max(0, JIGSAW_SIZES.findIndex(([a, b]) => a === c.cols && b === c.rows));
+      const i = Math.min(JIGSAW_SIZES.length - 1, base + L);
+      [c.cols, c.rows] = JIGSAW_SIZES[i];
+      c.hint = i < 3; // a faint picture on the board helps the first few levels
+      c.pictures = i < 2 ? 2 : 1;
+      break;
+    }
+    case 'shapes': {
+      c.shapes = SHAPE_STEPS.slice(0, Math.min(SHAPE_STEPS.length, 1 + L)).flat();
+      c.jitter = true;
+      c.rotate = L >= 2;
+      c.decoys = L >= 4 ? 2 : L >= 2 ? 1 : 0;
+      c.sizes = L >= 3;
+      c.chars = L >= 3;
+      c.outline = L >= 5;
+      c.waves = more(c.waves || 3, 2, 6);
+      break;
+    }
+    case 'road': {
+      c.lights = cap((c.lights || 2) + Math.ceil(L / 2), 6);
+      c.speed = Math.min(24, (c.speed || 12) + L * 0.9);
+      c.gap = Math.max(11, (c.gap || 24) - L * 1.8);
+      c.yellow = true;
+      c.double = L >= 3;
+      break;
+    }
     case 'math': {
       const ops: string[] = c.ops?.length ? c.ops : ['+'];
       const tables = ops.includes('×') || ops.includes('÷');
@@ -85,4 +131,4 @@ export function levelConfig(g: GameInfo, level: number): Record<string, any> {
 }
 
 // Characters later levels may bring in, so they are downloaded with the rest before play starts.
-export const LEVEL_CHARS = [...FRUITS, ...ANIMALS, ...OBJECTS];
+export const LEVEL_CHARS = [...new Set([...FRUITS, ...ANIMALS, ...OBJECTS, ...SHADOW_POOL, ...RIDDLE_CHARS, 'fruits/watermelon', 'fruits/pineapple', 'heroes/star-kid'])];
