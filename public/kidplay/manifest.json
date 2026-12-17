@@ -1,0 +1,1635 @@
+{
+ "name": "KidPlay character pack",
+ "version": "1.0.0",
+ "style": "brown outline, flat colour, blush, white gloves",
+ "viewBox": "0 0 512 512",
+ "expressions": [
+  "smile",
+  "happy",
+  "wow",
+  "wink"
+ ],
+ "font": "fonts/baloo2-800.ttf",
+ "characters": [
+  {
+   "id": "apple",
+   "category": "fruits",
+   "name": {
+    "vi": "Táo",
+    "en": "Apple"
+   },
+   "color": "#EF4444",
+   "files": {
+    "smile": "2d/fruits/apple_smile.svg",
+    "happy": "2d/fruits/apple_happy.svg",
+    "wow": "2d/fruits/apple_wow.svg",
+    "wink": "2d/fruits/apple_wink.svg"
+   }
+  },
+  {
+   "id": "orange",
+   "category": "fruits",
+   "name": {
+    "vi": "Cam",
+    "en": "Orange"
+   },
+   "color": "#FB923C",
+   "files": {
+    "smile": "2d/fruits/orange_smile.svg",
+    "happy": "2d/fruits/orange_happy.svg",
+    "wow": "2d/fruits/orange_wow.svg",
+    "wink": "2d/fruits/orange_wink.svg"
+   }
+  },
+  {
+   "id": "banana",
+   "category": "fruits",
+   "name": {
+    "vi": "Chuối",
+    "en": "Banana"
+   },
+   "color": "#FDE047",
+   "files": {
+    "smile": "2d/fruits/banana_smile.svg",
+    "happy": "2d/fruits/banana_happy.svg",
+    "wow": "2d/fruits/banana_wow.svg",
+    "wink": "2d/fruits/banana_wink.svg"
+   }
+  },
+  {
+   "id": "strawberry",
+   "category": "fruits",
+   "name": {
+    "vi": "Dâu tây",
+    "en": "Strawberry"
+   },
+   "color": "#F43F5E",
+   "files": {
+    "smile": "2d/fruits/strawberry_smile.svg",
+    "happy": "2d/fruits/strawberry_happy.svg",
+    "wow": "2d/fruits/strawberry_wow.svg",
+    "wink": "2d/fruits/strawberry_wink.svg"
+   }
+  },
+  {
+   "id": "watermelon",
+   "category": "fruits",
+   "name": {
+    "vi": "Dưa hấu",
+    "en": "Watermelon"
+   },
+   "color": "#22C55E",
+   "files": {
+    "smile": "2d/fruits/watermelon_smile.svg",
+    "happy": "2d/fruits/watermelon_happy.svg",
+    "wow": "2d/fruits/watermelon_wow.svg",
+    "wink": "2d/fruits/watermelon_wink.svg"
+   }
+  },
+  {
+   "id": "pineapple",
+   "category": "fruits",
+   "name": {
+    "vi": "Dứa",
+    "en": "Pineapple"
+   },
+   "color": "#FACC15",
+   "files": {
+    "smile": "2d/fruits/pineapple_smile.svg",
+    "happy": "2d/fruits/pineapple_happy.svg",
+    "wow": "2d/fruits/pineapple_wow.svg",
+    "wink": "2d/fruits/pineapple_wink.svg"
+   }
+  },
+  {
+   "id": "durian",
+   "category": "fruits",
+   "name": {
+    "vi": "Sầu riêng",
+    "en": "Durian"
+   },
+   "color": "#84CC16",
+   "files": {
+    "smile": "2d/fruits/durian_smile.svg",
+    "happy": "2d/fruits/durian_happy.svg",
+    "wow": "2d/fruits/durian_wow.svg",
+    "wink": "2d/fruits/durian_wink.svg"
+   }
+  },
+  {
+   "id": "pear",
+   "category": "fruits",
+   "name": {
+    "vi": "Lê",
+    "en": "Pear"
+   },
+   "color": "#A3E635",
+   "files": {
+    "smile": "2d/fruits/pear_smile.svg",
+    "happy": "2d/fruits/pear_happy.svg",
+    "wow": "2d/fruits/pear_wow.svg",
+    "wink": "2d/fruits/pear_wink.svg"
+   }
+  },
+  {
+   "id": "lemon",
+   "category": "fruits",
+   "name": {
+    "vi": "Chanh vàng",
+    "en": "Lemon"
+   },
+   "color": "#FDE047",
+   "files": {
+    "smile": "2d/fruits/lemon_smile.svg",
+    "happy": "2d/fruits/lemon_happy.svg",
+    "wow": "2d/fruits/lemon_wow.svg",
+    "wink": "2d/fruits/lemon_wink.svg"
+   }
+  },
+  {
+   "id": "grape",
+   "category": "fruits",
+   "name": {
+    "vi": "Nho",
+    "en": "Grape"
+   },
+   "color": "#A855F7",
+   "files": {
+    "smile": "2d/fruits/grape_smile.svg",
+    "happy": "2d/fruits/grape_happy.svg",
+    "wow": "2d/fruits/grape_wow.svg",
+    "wink": "2d/fruits/grape_wink.svg"
+   }
+  },
+  {
+   "id": "cat",
+   "category": "animals",
+   "name": {
+    "vi": "Mèo",
+    "en": "Cat"
+   },
+   "color": "#FDBA74",
+   "files": {
+    "smile": "2d/animals/cat_smile.svg",
+    "happy": "2d/animals/cat_happy.svg",
+    "wow": "2d/animals/cat_wow.svg",
+    "wink": "2d/animals/cat_wink.svg"
+   }
+  },
+  {
+   "id": "dog",
+   "category": "animals",
+   "name": {
+    "vi": "Chó",
+    "en": "Dog"
+   },
+   "color": "#E0B07C",
+   "files": {
+    "smile": "2d/animals/dog_smile.svg",
+    "happy": "2d/animals/dog_happy.svg",
+    "wow": "2d/animals/dog_wow.svg",
+    "wink": "2d/animals/dog_wink.svg"
+   }
+  },
+  {
+   "id": "bunny",
+   "category": "animals",
+   "name": {
+    "vi": "Thỏ",
+    "en": "Bunny"
+   },
+   "color": "#F5F5F4",
+   "files": {
+    "smile": "2d/animals/bunny_smile.svg",
+    "happy": "2d/animals/bunny_happy.svg",
+    "wow": "2d/animals/bunny_wow.svg",
+    "wink": "2d/animals/bunny_wink.svg"
+   }
+  },
+  {
+   "id": "bear",
+   "category": "animals",
+   "name": {
+    "vi": "Gấu",
+    "en": "Bear"
+   },
+   "color": "#B7793F",
+   "files": {
+    "smile": "2d/animals/bear_smile.svg",
+    "happy": "2d/animals/bear_happy.svg",
+    "wow": "2d/animals/bear_wow.svg",
+    "wink": "2d/animals/bear_wink.svg"
+   }
+  },
+  {
+   "id": "pig",
+   "category": "animals",
+   "name": {
+    "vi": "Heo",
+    "en": "Pig"
+   },
+   "color": "#F9A8D4",
+   "files": {
+    "smile": "2d/animals/pig_smile.svg",
+    "happy": "2d/animals/pig_happy.svg",
+    "wow": "2d/animals/pig_wow.svg",
+    "wink": "2d/animals/pig_wink.svg"
+   }
+  },
+  {
+   "id": "chick",
+   "category": "animals",
+   "name": {
+    "vi": "Gà con",
+    "en": "Chick"
+   },
+   "color": "#FDE047",
+   "files": {
+    "smile": "2d/animals/chick_smile.svg",
+    "happy": "2d/animals/chick_happy.svg",
+    "wow": "2d/animals/chick_wow.svg",
+    "wink": "2d/animals/chick_wink.svg"
+   }
+  },
+  {
+   "id": "frog",
+   "category": "animals",
+   "name": {
+    "vi": "Ếch",
+    "en": "Frog"
+   },
+   "color": "#4ADE80",
+   "files": {
+    "smile": "2d/animals/frog_smile.svg",
+    "happy": "2d/animals/frog_happy.svg",
+    "wow": "2d/animals/frog_wow.svg",
+    "wink": "2d/animals/frog_wink.svg"
+   }
+  },
+  {
+   "id": "panda",
+   "category": "animals",
+   "name": {
+    "vi": "Gấu trúc",
+    "en": "Panda"
+   },
+   "color": "#FFFFFF",
+   "files": {
+    "smile": "2d/animals/panda_smile.svg",
+    "happy": "2d/animals/panda_happy.svg",
+    "wow": "2d/animals/panda_wow.svg",
+    "wink": "2d/animals/panda_wink.svg"
+   }
+  },
+  {
+   "id": "fox",
+   "category": "animals",
+   "name": {
+    "vi": "Cáo",
+    "en": "Fox"
+   },
+   "color": "#F97316",
+   "files": {
+    "smile": "2d/animals/fox_smile.svg",
+    "happy": "2d/animals/fox_happy.svg",
+    "wow": "2d/animals/fox_wow.svg",
+    "wink": "2d/animals/fox_wink.svg"
+   }
+  },
+  {
+   "id": "lion",
+   "category": "animals",
+   "name": {
+    "vi": "Sư tử",
+    "en": "Lion"
+   },
+   "color": "#FBBF24",
+   "files": {
+    "smile": "2d/animals/lion_smile.svg",
+    "happy": "2d/animals/lion_happy.svg",
+    "wow": "2d/animals/lion_wow.svg",
+    "wink": "2d/animals/lion_wink.svg"
+   }
+  },
+  {
+   "id": "mug",
+   "category": "objects",
+   "name": {
+    "vi": "Cốc",
+    "en": "Mug"
+   },
+   "color": "#60A5FA",
+   "files": {
+    "smile": "2d/objects/mug_smile.svg",
+    "happy": "2d/objects/mug_happy.svg",
+    "wow": "2d/objects/mug_wow.svg",
+    "wink": "2d/objects/mug_wink.svg"
+   }
+  },
+  {
+   "id": "book",
+   "category": "objects",
+   "name": {
+    "vi": "Sách",
+    "en": "Book"
+   },
+   "color": "#F87171",
+   "files": {
+    "smile": "2d/objects/book_smile.svg",
+    "happy": "2d/objects/book_happy.svg",
+    "wow": "2d/objects/book_wow.svg",
+    "wink": "2d/objects/book_wink.svg"
+   }
+  },
+  {
+   "id": "pencil",
+   "category": "objects",
+   "name": {
+    "vi": "Bút chì",
+    "en": "Pencil"
+   },
+   "color": "#FACC15",
+   "files": {
+    "smile": "2d/objects/pencil_smile.svg",
+    "happy": "2d/objects/pencil_happy.svg",
+    "wow": "2d/objects/pencil_wow.svg",
+    "wink": "2d/objects/pencil_wink.svg"
+   }
+  },
+  {
+   "id": "clock",
+   "category": "objects",
+   "name": {
+    "vi": "Đồng hồ",
+    "en": "Clock"
+   },
+   "color": "#EF4444",
+   "files": {
+    "smile": "2d/objects/clock_smile.svg",
+    "happy": "2d/objects/clock_happy.svg",
+    "wow": "2d/objects/clock_wow.svg",
+    "wink": "2d/objects/clock_wink.svg"
+   }
+  },
+  {
+   "id": "backpack",
+   "category": "objects",
+   "name": {
+    "vi": "Ba lô",
+    "en": "Backpack"
+   },
+   "color": "#22C55E",
+   "files": {
+    "smile": "2d/objects/backpack_smile.svg",
+    "happy": "2d/objects/backpack_happy.svg",
+    "wow": "2d/objects/backpack_wow.svg",
+    "wink": "2d/objects/backpack_wink.svg"
+   }
+  },
+  {
+   "id": "ball",
+   "category": "objects",
+   "name": {
+    "vi": "Bóng",
+    "en": "Ball"
+   },
+   "color": "#FFFFFF",
+   "files": {
+    "smile": "2d/objects/ball_smile.svg",
+    "happy": "2d/objects/ball_happy.svg",
+    "wow": "2d/objects/ball_wow.svg",
+    "wink": "2d/objects/ball_wink.svg"
+   }
+  },
+  {
+   "id": "milk",
+   "category": "objects",
+   "name": {
+    "vi": "Hộp sữa",
+    "en": "Milk carton"
+   },
+   "color": "#FFFFFF",
+   "files": {
+    "smile": "2d/objects/milk_smile.svg",
+    "happy": "2d/objects/milk_happy.svg",
+    "wow": "2d/objects/milk_wow.svg",
+    "wink": "2d/objects/milk_wink.svg"
+   }
+  },
+  {
+   "id": "umbrella",
+   "category": "objects",
+   "name": {
+    "vi": "Ô",
+    "en": "Umbrella"
+   },
+   "color": "#A855F7",
+   "files": {
+    "smile": "2d/objects/umbrella_smile.svg",
+    "happy": "2d/objects/umbrella_happy.svg",
+    "wow": "2d/objects/umbrella_wow.svg",
+    "wink": "2d/objects/umbrella_wink.svg"
+   }
+  },
+  {
+   "id": "star-kid",
+   "category": "heroes",
+   "name": {
+    "vi": "Siêu Sao",
+    "en": "Star Kid"
+   },
+   "color": "#EF4444",
+   "files": {
+    "smile": "2d/heroes/star-kid_smile.svg",
+    "happy": "2d/heroes/star-kid_happy.svg",
+    "wow": "2d/heroes/star-kid_wow.svg",
+    "wink": "2d/heroes/star-kid_wink.svg"
+   }
+  },
+  {
+   "id": "bolt",
+   "category": "heroes",
+   "name": {
+    "vi": "Tia Chớp",
+    "en": "Bolt"
+   },
+   "color": "#8B5CF6",
+   "files": {
+    "smile": "2d/heroes/bolt_smile.svg",
+    "happy": "2d/heroes/bolt_happy.svg",
+    "wow": "2d/heroes/bolt_wow.svg",
+    "wink": "2d/heroes/bolt_wink.svg"
+   }
+  },
+  {
+   "id": "leafy",
+   "category": "heroes",
+   "name": {
+    "vi": "Lá Xanh",
+    "en": "Leafy"
+   },
+   "color": "#22C55E",
+   "files": {
+    "smile": "2d/heroes/leafy_smile.svg",
+    "happy": "2d/heroes/leafy_happy.svg",
+    "wow": "2d/heroes/leafy_wow.svg",
+    "wink": "2d/heroes/leafy_wink.svg"
+   }
+  },
+  {
+   "id": "wave",
+   "category": "heroes",
+   "name": {
+    "vi": "Sóng Biển",
+    "en": "Wave"
+   },
+   "color": "#3B82F6",
+   "files": {
+    "smile": "2d/heroes/wave_smile.svg",
+    "happy": "2d/heroes/wave_happy.svg",
+    "wow": "2d/heroes/wave_wow.svg",
+    "wink": "2d/heroes/wave_wink.svg"
+   }
+  },
+  {
+   "id": "little-flame",
+   "category": "heroes",
+   "name": {
+    "vi": "Lửa Nhỏ",
+    "en": "Little Flame"
+   },
+   "color": "#F97316",
+   "files": {
+    "smile": "2d/heroes/little-flame_smile.svg",
+    "happy": "2d/heroes/little-flame_happy.svg",
+    "wow": "2d/heroes/little-flame_wow.svg",
+    "wink": "2d/heroes/little-flame_wink.svg"
+   }
+  },
+  {
+   "id": "moonlight",
+   "category": "heroes",
+   "name": {
+    "vi": "Trăng Đêm",
+    "en": "Moonlight"
+   },
+   "color": "#1E3A8A",
+   "files": {
+    "smile": "2d/heroes/moonlight_smile.svg",
+    "happy": "2d/heroes/moonlight_happy.svg",
+    "wow": "2d/heroes/moonlight_wow.svg",
+    "wink": "2d/heroes/moonlight_wink.svg"
+   }
+  },
+  {
+   "id": "0",
+   "category": "numbers",
+   "char": "0",
+   "name": {
+    "vi": "Số 0",
+    "en": "Zero"
+   },
+   "color": "#EF4444",
+   "faceAnchor": {
+    "x": 0.6613,
+    "y": 0.4356,
+    "scale": 0.883,
+    "gx": 0.8395,
+    "gy": 0.5
+   },
+   "files": {
+    "smile": "2d/numbers/0_smile.svg",
+    "happy": "2d/numbers/0_happy.svg",
+    "wow": "2d/numbers/0_wow.svg",
+    "wink": "2d/numbers/0_wink.svg"
+   }
+  },
+  {
+   "id": "1",
+   "category": "numbers",
+   "char": "1",
+   "name": {
+    "vi": "Số 1",
+    "en": "One"
+   },
+   "color": "#F97316",
+   "faceAnchor": {
+    "x": 0.5449,
+    "y": 0.2498,
+    "scale": 1.0,
+    "gx": 0.6566,
+    "gy": 0.172
+   },
+   "files": {
+    "smile": "2d/numbers/1_smile.svg",
+    "happy": "2d/numbers/1_happy.svg",
+    "wow": "2d/numbers/1_wow.svg",
+    "wink": "2d/numbers/1_wink.svg"
+   }
+  },
+  {
+   "id": "2",
+   "category": "numbers",
+   "char": "2",
+   "name": {
+    "vi": "Số 2",
+    "en": "Two"
+   },
+   "color": "#FACC15",
+   "faceAnchor": {
+    "x": 0.4204,
+    "y": 0.6128,
+    "scale": 1.0,
+    "gx": 0.3063,
+    "gy": 0.8129
+   },
+   "files": {
+    "smile": "2d/numbers/2_smile.svg",
+    "happy": "2d/numbers/2_happy.svg",
+    "wow": "2d/numbers/2_wow.svg",
+    "wink": "2d/numbers/2_wink.svg"
+   }
+  },
+  {
+   "id": "3",
+   "category": "numbers",
+   "char": "3",
+   "name": {
+    "vi": "Số 3",
+    "en": "Three"
+   },
+   "color": "#22C55E",
+   "faceAnchor": {
+    "x": 0.5606,
+    "y": 0.4286,
+    "scale": 0.9,
+    "gx": 0.6492,
+    "gy": 0.4878
+   },
+   "files": {
+    "smile": "2d/numbers/3_smile.svg",
+    "happy": "2d/numbers/3_happy.svg",
+    "wow": "2d/numbers/3_wow.svg",
+    "wink": "2d/numbers/3_wink.svg"
+   }
+  },
+  {
+   "id": "4",
+   "category": "numbers",
+   "char": "4",
+   "name": {
+    "vi": "Số 4",
+    "en": "Four"
+   },
+   "color": "#14B8A6",
+   "faceAnchor": {
+    "x": 0.5502,
+    "y": 0.2669,
+    "scale": 1.0,
+    "gx": 0.5994,
+    "gy": 0.2023
+   },
+   "files": {
+    "smile": "2d/numbers/4_smile.svg",
+    "happy": "2d/numbers/4_happy.svg",
+    "wow": "2d/numbers/4_wow.svg",
+    "wink": "2d/numbers/4_wink.svg"
+   }
+  },
+  {
+   "id": "5",
+   "category": "numbers",
+   "char": "5",
+   "name": {
+    "vi": "Số 5",
+    "en": "Five"
+   },
+   "color": "#3B82F6",
+   "faceAnchor": {
+    "x": 0.3885,
+    "y": 0.4013,
+    "scale": 0.956,
+    "gx": 0.2301,
+    "gy": 0.4395
+   },
+   "files": {
+    "smile": "2d/numbers/5_smile.svg",
+    "happy": "2d/numbers/5_happy.svg",
+    "wow": "2d/numbers/5_wow.svg",
+    "wink": "2d/numbers/5_wink.svg"
+   }
+  },
+  {
+   "id": "6",
+   "category": "numbers",
+   "char": "6",
+   "name": {
+    "vi": "Số 6",
+    "en": "Six"
+   },
+   "color": "#6366F1",
+   "faceAnchor": {
+    "x": 0.3849,
+    "y": 0.4055,
+    "scale": 1.0,
+    "gx": 0.2354,
+    "gy": 0.447
+   },
+   "files": {
+    "smile": "2d/numbers/6_smile.svg",
+    "happy": "2d/numbers/6_happy.svg",
+    "wow": "2d/numbers/6_wow.svg",
+    "wink": "2d/numbers/6_wink.svg"
+   }
+  },
+  {
+   "id": "7",
+   "category": "numbers",
+   "char": "7",
+   "name": {
+    "vi": "Số 7",
+    "en": "Seven"
+   },
+   "color": "#A855F7",
+   "faceAnchor": {
+    "x": 0.6031,
+    "y": 0.2524,
+    "scale": 1.0,
+    "gx": 0.748,
+    "gy": 0.1767
+   },
+   "files": {
+    "smile": "2d/numbers/7_smile.svg",
+    "happy": "2d/numbers/7_happy.svg",
+    "wow": "2d/numbers/7_wow.svg",
+    "wink": "2d/numbers/7_wink.svg"
+   }
+  },
+  {
+   "id": "8",
+   "category": "numbers",
+   "char": "8",
+   "name": {
+    "vi": "Số 8",
+    "en": "Eight"
+   },
+   "color": "#EC4899",
+   "faceAnchor": {
+    "x": 0.5788,
+    "y": 0.425,
+    "scale": 0.896,
+    "gx": 0.6774,
+    "gy": 0.4813
+   },
+   "files": {
+    "smile": "2d/numbers/8_smile.svg",
+    "happy": "2d/numbers/8_happy.svg",
+    "wow": "2d/numbers/8_wow.svg",
+    "wink": "2d/numbers/8_wink.svg"
+   }
+  },
+  {
+   "id": "9",
+   "category": "numbers",
+   "char": "9",
+   "name": {
+    "vi": "Số 9",
+    "en": "Nine"
+   },
+   "color": "#84CC16",
+   "faceAnchor": {
+    "x": 0.6189,
+    "y": 0.4574,
+    "scale": 1.0,
+    "gx": 0.7731,
+    "gy": 0.5385
+   },
+   "files": {
+    "smile": "2d/numbers/9_smile.svg",
+    "happy": "2d/numbers/9_happy.svg",
+    "wow": "2d/numbers/9_wow.svg",
+    "wink": "2d/numbers/9_wink.svg"
+   }
+  },
+  {
+   "id": "a",
+   "category": "letters",
+   "char": "A",
+   "name": {
+    "vi": "Chữ A",
+    "en": "Letter A"
+   },
+   "color": "#EF4444",
+   "faceAnchor": {
+    "x": 0.5082,
+    "y": 0.2522,
+    "scale": 1.0,
+    "gx": 0.5154,
+    "gy": 0.1763
+   },
+   "files": {
+    "smile": "2d/letters/a_smile.svg",
+    "happy": "2d/letters/a_happy.svg",
+    "wow": "2d/letters/a_wow.svg",
+    "wink": "2d/letters/a_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "a-breve",
+   "category": "letters",
+   "char": "Ă",
+   "name": {
+    "vi": "Chữ Ă",
+    "en": "Letter Ă"
+   },
+   "color": "#F97316",
+   "faceAnchor": {
+    "x": 0.508,
+    "y": 0.3837,
+    "scale": 0.932,
+    "gx": 0.5203,
+    "gy": 0.4085
+   },
+   "files": {
+    "smile": "2d/letters/a-breve_smile.svg",
+    "happy": "2d/letters/a-breve_happy.svg",
+    "wow": "2d/letters/a-breve_wow.svg",
+    "wink": "2d/letters/a-breve_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "a-circ",
+   "category": "letters",
+   "char": "Â",
+   "name": {
+    "vi": "Chữ Â",
+    "en": "Letter Â"
+   },
+   "color": "#FACC15",
+   "faceAnchor": {
+    "x": 0.5188,
+    "y": 0.3886,
+    "scale": 0.925,
+    "gx": 0.5486,
+    "gy": 0.4171
+   },
+   "files": {
+    "smile": "2d/letters/a-circ_smile.svg",
+    "happy": "2d/letters/a-circ_happy.svg",
+    "wow": "2d/letters/a-circ_wow.svg",
+    "wink": "2d/letters/a-circ_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "b",
+   "category": "letters",
+   "char": "B",
+   "name": {
+    "vi": "Chữ B",
+    "en": "Letter B"
+   },
+   "color": "#22C55E",
+   "faceAnchor": {
+    "x": 0.3608,
+    "y": 0.4319,
+    "scale": 1.0,
+    "gx": 0.198,
+    "gy": 0.4935
+   },
+   "files": {
+    "smile": "2d/letters/b_smile.svg",
+    "happy": "2d/letters/b_happy.svg",
+    "wow": "2d/letters/b_wow.svg",
+    "wink": "2d/letters/b_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "c",
+   "category": "letters",
+   "char": "C",
+   "name": {
+    "vi": "Chữ C",
+    "en": "Letter C"
+   },
+   "color": "#14B8A6",
+   "faceAnchor": {
+    "x": 0.3561,
+    "y": 0.4258,
+    "scale": 0.912,
+    "gx": 0.1784,
+    "gy": 0.4828
+   },
+   "files": {
+    "smile": "2d/letters/c_smile.svg",
+    "happy": "2d/letters/c_happy.svg",
+    "wow": "2d/letters/c_wow.svg",
+    "wink": "2d/letters/c_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "d",
+   "category": "letters",
+   "char": "D",
+   "name": {
+    "vi": "Chữ D",
+    "en": "Letter D"
+   },
+   "color": "#3B82F6",
+   "faceAnchor": {
+    "x": 0.3335,
+    "y": 0.25,
+    "scale": 0.953,
+    "gx": 0.1682,
+    "gy": 0.1723
+   },
+   "files": {
+    "smile": "2d/letters/d_smile.svg",
+    "happy": "2d/letters/d_happy.svg",
+    "wow": "2d/letters/d_wow.svg",
+    "wink": "2d/letters/d_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "d-stroke",
+   "category": "letters",
+   "char": "Đ",
+   "name": {
+    "vi": "Chữ Đ",
+    "en": "Letter Đ"
+   },
+   "color": "#6366F1",
+   "faceAnchor": {
+    "x": 0.3643,
+    "y": 0.4331,
+    "scale": 1.0,
+    "gx": 0.2645,
+    "gy": 0.4957
+   },
+   "files": {
+    "smile": "2d/letters/d-stroke_smile.svg",
+    "happy": "2d/letters/d-stroke_happy.svg",
+    "wow": "2d/letters/d-stroke_wow.svg",
+    "wink": "2d/letters/d-stroke_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "e",
+   "category": "letters",
+   "char": "E",
+   "name": {
+    "vi": "Chữ E",
+    "en": "Letter E"
+   },
+   "color": "#A855F7",
+   "faceAnchor": {
+    "x": 0.392,
+    "y": 0.4295,
+    "scale": 1.0,
+    "gx": 0.2391,
+    "gy": 0.4893
+   },
+   "files": {
+    "smile": "2d/letters/e_smile.svg",
+    "happy": "2d/letters/e_happy.svg",
+    "wow": "2d/letters/e_wow.svg",
+    "wink": "2d/letters/e_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "e-circ",
+   "category": "letters",
+   "char": "Ê",
+   "name": {
+    "vi": "Chữ Ê",
+    "en": "Letter Ê"
+   },
+   "color": "#EC4899",
+   "faceAnchor": {
+    "x": 0.424,
+    "y": 0.5123,
+    "scale": 0.847,
+    "gx": 0.2436,
+    "gy": 0.6355
+   },
+   "files": {
+    "smile": "2d/letters/e-circ_smile.svg",
+    "happy": "2d/letters/e-circ_happy.svg",
+    "wow": "2d/letters/e-circ_wow.svg",
+    "wink": "2d/letters/e-circ_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "g",
+   "category": "letters",
+   "char": "G",
+   "name": {
+    "vi": "Chữ G",
+    "en": "Letter G"
+   },
+   "color": "#84CC16",
+   "faceAnchor": {
+    "x": 0.6707,
+    "y": 0.4631,
+    "scale": 0.936,
+    "gx": 0.8347,
+    "gy": 0.5486
+   },
+   "files": {
+    "smile": "2d/letters/g_smile.svg",
+    "happy": "2d/letters/g_happy.svg",
+    "wow": "2d/letters/g_wow.svg",
+    "wink": "2d/letters/g_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "h",
+   "category": "letters",
+   "char": "H",
+   "name": {
+    "vi": "Chữ H",
+    "en": "Letter H"
+   },
+   "color": "#EF4444",
+   "faceAnchor": {
+    "x": 0.6468,
+    "y": 0.4368,
+    "scale": 1.0,
+    "gx": 0.7988,
+    "gy": 0.5021
+   },
+   "files": {
+    "smile": "2d/letters/h_smile.svg",
+    "happy": "2d/letters/h_happy.svg",
+    "wow": "2d/letters/h_wow.svg",
+    "wink": "2d/letters/h_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "i",
+   "category": "letters",
+   "char": "I",
+   "name": {
+    "vi": "Chữ I",
+    "en": "Letter I"
+   },
+   "color": "#F97316",
+   "faceAnchor": {
+    "x": 0.5,
+    "y": 0.4355,
+    "scale": 0.91,
+    "gx": 0.5,
+    "gy": 0.5
+   },
+   "files": {
+    "smile": "2d/letters/i_smile.svg",
+    "happy": "2d/letters/i_happy.svg",
+    "wow": "2d/letters/i_wow.svg",
+    "wink": "2d/letters/i_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "k",
+   "category": "letters",
+   "char": "K",
+   "name": {
+    "vi": "Chữ K",
+    "en": "Letter K"
+   },
+   "color": "#FACC15",
+   "faceAnchor": {
+    "x": 0.3848,
+    "y": 0.4392,
+    "scale": 1.0,
+    "gx": 0.2603,
+    "gy": 0.5064
+   },
+   "files": {
+    "smile": "2d/letters/k_smile.svg",
+    "happy": "2d/letters/k_happy.svg",
+    "wow": "2d/letters/k_wow.svg",
+    "wink": "2d/letters/k_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "l",
+   "category": "letters",
+   "char": "L",
+   "name": {
+    "vi": "Chữ L",
+    "en": "Letter L"
+   },
+   "color": "#22C55E",
+   "faceAnchor": {
+    "x": 0.3969,
+    "y": 0.6284,
+    "scale": 1.0,
+    "gx": 0.2331,
+    "gy": 0.8405
+   },
+   "files": {
+    "smile": "2d/letters/l_smile.svg",
+    "happy": "2d/letters/l_happy.svg",
+    "wow": "2d/letters/l_wow.svg",
+    "wink": "2d/letters/l_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "m",
+   "category": "letters",
+   "char": "M",
+   "name": {
+    "vi": "Chữ M",
+    "en": "Letter M"
+   },
+   "color": "#14B8A6",
+   "faceAnchor": {
+    "x": 0.3275,
+    "y": 0.3391,
+    "scale": 1.0,
+    "gx": 0.2308,
+    "gy": 0.3298
+   },
+   "files": {
+    "smile": "2d/letters/m_smile.svg",
+    "happy": "2d/letters/m_happy.svg",
+    "wow": "2d/letters/m_wow.svg",
+    "wink": "2d/letters/m_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "n",
+   "category": "letters",
+   "char": "N",
+   "name": {
+    "vi": "Chữ N",
+    "en": "Letter N"
+   },
+   "color": "#3B82F6",
+   "faceAnchor": {
+    "x": 0.3811,
+    "y": 0.3458,
+    "scale": 1.0,
+    "gx": 0.2611,
+    "gy": 0.3415
+   },
+   "files": {
+    "smile": "2d/letters/n_smile.svg",
+    "happy": "2d/letters/n_happy.svg",
+    "wow": "2d/letters/n_wow.svg",
+    "wink": "2d/letters/n_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "o",
+   "category": "letters",
+   "char": "O",
+   "name": {
+    "vi": "Chữ O",
+    "en": "Letter O"
+   },
+   "color": "#6366F1",
+   "faceAnchor": {
+    "x": 0.302,
+    "y": 0.4101,
+    "scale": 0.911,
+    "gx": 0.1449,
+    "gy": 0.455
+   },
+   "files": {
+    "smile": "2d/letters/o_smile.svg",
+    "happy": "2d/letters/o_happy.svg",
+    "wow": "2d/letters/o_wow.svg",
+    "wink": "2d/letters/o_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "o-circ",
+   "category": "letters",
+   "char": "Ô",
+   "name": {
+    "vi": "Chữ Ô",
+    "en": "Letter Ô"
+   },
+   "color": "#A855F7",
+   "faceAnchor": {
+    "x": 0.3519,
+    "y": 0.5082,
+    "scale": 0.735,
+    "gx": 0.1427,
+    "gy": 0.6283
+   },
+   "files": {
+    "smile": "2d/letters/o-circ_smile.svg",
+    "happy": "2d/letters/o-circ_happy.svg",
+    "wow": "2d/letters/o-circ_wow.svg",
+    "wink": "2d/letters/o-circ_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "o-horn",
+   "category": "letters",
+   "char": "Ơ",
+   "name": {
+    "vi": "Chữ Ơ",
+    "en": "Letter Ơ"
+   },
+   "color": "#EC4899",
+   "faceAnchor": {
+    "x": 0.6313,
+    "y": 0.3394,
+    "scale": 0.943,
+    "gx": 0.7106,
+    "gy": 0.3302
+   },
+   "files": {
+    "smile": "2d/letters/o-horn_smile.svg",
+    "happy": "2d/letters/o-horn_happy.svg",
+    "wow": "2d/letters/o-horn_wow.svg",
+    "wink": "2d/letters/o-horn_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "p",
+   "category": "letters",
+   "char": "P",
+   "name": {
+    "vi": "Chữ P",
+    "en": "Letter P"
+   },
+   "color": "#84CC16",
+   "faceAnchor": {
+    "x": 0.3763,
+    "y": 0.4816,
+    "scale": 1.0,
+    "gx": 0.2199,
+    "gy": 0.5814
+   },
+   "files": {
+    "smile": "2d/letters/p_smile.svg",
+    "happy": "2d/letters/p_happy.svg",
+    "wow": "2d/letters/p_wow.svg",
+    "wink": "2d/letters/p_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "q",
+   "category": "letters",
+   "char": "Q",
+   "name": {
+    "vi": "Chữ Q",
+    "en": "Letter Q"
+   },
+   "color": "#EF4444",
+   "faceAnchor": {
+    "x": 0.5631,
+    "y": 0.5762,
+    "scale": 0.902,
+    "gx": 0.6301,
+    "gy": 0.7484
+   },
+   "files": {
+    "smile": "2d/letters/q_smile.svg",
+    "happy": "2d/letters/q_happy.svg",
+    "wow": "2d/letters/q_wow.svg",
+    "wink": "2d/letters/q_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "r",
+   "category": "letters",
+   "char": "R",
+   "name": {
+    "vi": "Chữ R",
+    "en": "Letter R"
+   },
+   "color": "#F97316",
+   "faceAnchor": {
+    "x": 0.3652,
+    "y": 0.4755,
+    "scale": 1.0,
+    "gx": 0.208,
+    "gy": 0.5706
+   },
+   "files": {
+    "smile": "2d/letters/r_smile.svg",
+    "happy": "2d/letters/r_happy.svg",
+    "wow": "2d/letters/r_wow.svg",
+    "wink": "2d/letters/r_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "s",
+   "category": "letters",
+   "char": "S",
+   "name": {
+    "vi": "Chữ S",
+    "en": "Letter S"
+   },
+   "color": "#FACC15",
+   "faceAnchor": {
+    "x": 0.3686,
+    "y": 0.314,
+    "scale": 0.916,
+    "gx": 0.1898,
+    "gy": 0.2855
+   },
+   "files": {
+    "smile": "2d/letters/s_smile.svg",
+    "happy": "2d/letters/s_happy.svg",
+    "wow": "2d/letters/s_wow.svg",
+    "wink": "2d/letters/s_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "t",
+   "category": "letters",
+   "char": "T",
+   "name": {
+    "vi": "Chữ T",
+    "en": "Letter T"
+   },
+   "color": "#22C55E",
+   "faceAnchor": {
+    "x": 0.4976,
+    "y": 0.2486,
+    "scale": 1.0,
+    "gx": 0.4949,
+    "gy": 0.1699
+   },
+   "files": {
+    "smile": "2d/letters/t_smile.svg",
+    "happy": "2d/letters/t_happy.svg",
+    "wow": "2d/letters/t_wow.svg",
+    "wink": "2d/letters/t_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "u",
+   "category": "letters",
+   "char": "U",
+   "name": {
+    "vi": "Chữ U",
+    "en": "Letter U"
+   },
+   "color": "#14B8A6",
+   "faceAnchor": {
+    "x": 0.3377,
+    "y": 0.4674,
+    "scale": 0.903,
+    "gx": 0.163,
+    "gy": 0.5563
+   },
+   "files": {
+    "smile": "2d/letters/u_smile.svg",
+    "happy": "2d/letters/u_happy.svg",
+    "wow": "2d/letters/u_wow.svg",
+    "wink": "2d/letters/u_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "u-horn",
+   "category": "letters",
+   "char": "Ư",
+   "name": {
+    "vi": "Chữ Ư",
+    "en": "Letter Ư"
+   },
+   "color": "#3B82F6",
+   "faceAnchor": {
+    "x": 0.5899,
+    "y": 0.304,
+    "scale": 1.0,
+    "gx": 0.6468,
+    "gy": 0.2677
+   },
+   "files": {
+    "smile": "2d/letters/u-horn_smile.svg",
+    "happy": "2d/letters/u-horn_happy.svg",
+    "wow": "2d/letters/u-horn_wow.svg",
+    "wink": "2d/letters/u-horn_wink.svg"
+   },
+   "alphabets": [
+    "vi"
+   ]
+  },
+  {
+   "id": "v",
+   "category": "letters",
+   "char": "V",
+   "name": {
+    "vi": "Chữ V",
+    "en": "Letter V"
+   },
+   "color": "#6366F1",
+   "faceAnchor": {
+    "x": 0.4941,
+    "y": 0.609,
+    "scale": 1.0,
+    "gx": 0.4891,
+    "gy": 0.8062
+   },
+   "files": {
+    "smile": "2d/letters/v_smile.svg",
+    "happy": "2d/letters/v_happy.svg",
+    "wow": "2d/letters/v_wow.svg",
+    "wink": "2d/letters/v_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "x",
+   "category": "letters",
+   "char": "X",
+   "name": {
+    "vi": "Chữ X",
+    "en": "Letter X"
+   },
+   "color": "#A855F7",
+   "faceAnchor": {
+    "x": 0.4964,
+    "y": 0.4489,
+    "scale": 1.0,
+    "gx": 0.4929,
+    "gy": 0.5236
+   },
+   "files": {
+    "smile": "2d/letters/x_smile.svg",
+    "happy": "2d/letters/x_happy.svg",
+    "wow": "2d/letters/x_wow.svg",
+    "wink": "2d/letters/x_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "y",
+   "category": "letters",
+   "char": "Y",
+   "name": {
+    "vi": "Chữ Y",
+    "en": "Letter Y"
+   },
+   "color": "#EC4899",
+   "faceAnchor": {
+    "x": 0.5133,
+    "y": 0.4586,
+    "scale": 1.0,
+    "gx": 0.5259,
+    "gy": 0.5407
+   },
+   "files": {
+    "smile": "2d/letters/y_smile.svg",
+    "happy": "2d/letters/y_happy.svg",
+    "wow": "2d/letters/y_wow.svg",
+    "wink": "2d/letters/y_wink.svg"
+   },
+   "alphabets": [
+    "vi",
+    "en"
+   ]
+  },
+  {
+   "id": "f",
+   "category": "letters",
+   "char": "F",
+   "name": {
+    "vi": "Chữ F",
+    "en": "Letter F"
+   },
+   "color": "#84CC16",
+   "faceAnchor": {
+    "x": 0.3946,
+    "y": 0.4509,
+    "scale": 1.0,
+    "gx": 0.2427,
+    "gy": 0.5271
+   },
+   "files": {
+    "smile": "2d/letters/f_smile.svg",
+    "happy": "2d/letters/f_happy.svg",
+    "wow": "2d/letters/f_wow.svg",
+    "wink": "2d/letters/f_wink.svg"
+   },
+   "alphabets": [
+    "en"
+   ]
+  },
+  {
+   "id": "j",
+   "category": "letters",
+   "char": "J",
+   "name": {
+    "vi": "Chữ J",
+    "en": "Letter J"
+   },
+   "color": "#EF4444",
+   "faceAnchor": {
+    "x": 0.5546,
+    "y": 0.5993,
+    "scale": 0.924,
+    "gx": 0.6851,
+    "gy": 0.7891
+   },
+   "files": {
+    "smile": "2d/letters/j_smile.svg",
+    "happy": "2d/letters/j_happy.svg",
+    "wow": "2d/letters/j_wow.svg",
+    "wink": "2d/letters/j_wink.svg"
+   },
+   "alphabets": [
+    "en"
+   ]
+  },
+  {
+   "id": "w",
+   "category": "letters",
+   "char": "W",
+   "name": {
+    "vi": "Chữ W",
+    "en": "Letter W"
+   },
+   "color": "#F97316",
+   "faceAnchor": {
+    "x": 0.3648,
+    "y": 0.5288,
+    "scale": 1.0,
+    "gx": 0.2903,
+    "gy": 0.7628
+   },
+   "files": {
+    "smile": "2d/letters/w_smile.svg",
+    "happy": "2d/letters/w_happy.svg",
+    "wow": "2d/letters/w_wow.svg",
+    "wink": "2d/letters/w_wink.svg"
+   },
+   "alphabets": [
+    "en"
+   ]
+  },
+  {
+   "id": "z",
+   "category": "letters",
+   "char": "Z",
+   "name": {
+    "vi": "Chữ Z",
+    "en": "Letter Z"
+   },
+   "color": "#FACC15",
+   "faceAnchor": {
+    "x": 0.4017,
+    "y": 0.6066,
+    "scale": 1.0,
+    "gx": 0.2869,
+    "gy": 0.802
+   },
+   "files": {
+    "smile": "2d/letters/z_smile.svg",
+    "happy": "2d/letters/z_happy.svg",
+    "wow": "2d/letters/z_wow.svg",
+    "wink": "2d/letters/z_wink.svg"
+   },
+   "alphabets": [
+    "en"
+   ]
+  }
+ ]
+}
