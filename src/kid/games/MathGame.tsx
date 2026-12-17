@@ -38,6 +38,8 @@ function fact(c: any): { a: number; b: number; op: string; r: number } {
     if (r < 0 || (op !== '×' && op !== '÷' && r > range) || !Number.isInteger(r)) continue;
     if (range > 10 && op !== '×' && op !== '÷' && !c.carry && carries(a, b, op)) continue;
     if (range > 10 && a + b < 4) continue;
+    if (c.noZero && (a === 0 || b === 0)) continue;
+    if (c.atLeast && Math.max(a, b, r) < c.atLeast) continue;
     return { a, b, op, r };
   }
   return { a: 1, b: 1, op: '+', r: 2 };
@@ -50,8 +52,44 @@ function numberOptions(ans: number, n = 3, spread = 3) {
   return shuffle([...s]).map(String);
 }
 
-function makeQuestion(c: any, lang: 'vi' | 'en'): Q {
+// a ± b ± c with every step inside 0..range (3 số liên tiếp), honouring "carry" like fact().
+function chain(c: any): { n: number[]; ops: string[]; r: number } {
+  const range = c.range || 10, ops: string[] = (c.ops?.length ? c.ops : ['+', '-']).filter((o: string) => o === '+' || o === '-');
+  for (let i = 0; i < 400; i++) {
+    const n = [rand(0, range), rand(0, range), rand(0, range)], o = [pick(ops), pick(ops)];
+    const s1 = OPS[o[0]](n[0], n[1]), r = OPS[o[1]](s1, n[2]);
+    if (s1 < 0 || s1 > range || r < 0 || r > range || n.filter((x) => x === 0).length > (c.noZero ? 0 : 1)) continue;
+    if (s1 === 0 && n[0] > 0) continue; // "13 − 13 + 16" reads oddly
+    if (c.atLeast && Math.max(...n, s1, r) < c.atLeast) continue;
+    if (range > 10 && !c.carry && (carries(n[0], n[1], o[0]) || carries(s1, n[2], o[1]))) continue;
+    return { n, ops: o, r };
+  }
+  return { n: [1, 2, 1], ops: ['+', '-'], r: 2 };
+}
+
+function makeQuestion(c0: any, lang: 'vi' | 'en', round = 0, total = 1): Q {
+  const c = { ...c0 };
+  // "grow": numbers get bigger through the lesson, from `from` up to `range` (1 + 5 … 12 + 15 … 20 + 4).
+  if (c.grow) {
+    c.range = Math.round((c.from || 5) + ((c.range || 30) - (c.from || 5)) * (total > 1 ? round / (total - 1) : 1));
+    c.atLeast = Math.floor(c.range * 0.6); // the biggest number sits near the top of this round's range
+    c.noZero = true;
+  }
+  // "ordered": a single times table read in order first (2 × 1, 2 × 2 … 2 × 10), then mixed.
+  if (c.ordered && c.tables?.length === 1 && round < 10) {
+    const t = c.tables[0], k = round + 1, div = (c.ops || []).includes('÷');
+    const parts: Part[] = div ? [{ t: 'n', v: t * k }, { t: 'op', v: '÷' }, { t: 'n', v: t }, { t: 'op', v: '=' }, { t: 'blank' }] : [{ t: 'n', v: t }, { t: 'op', v: '×' }, { t: 'n', v: k }, { t: 'op', v: '=' }, { t: 'blank' }];
+    const ans = div ? k : t * k;
+    return { parts, answer: String(ans), options: numberOptions(ans, 4, ans > 20 ? t : 3), prompt: tr('solve', lang) };
+  }
   const mode = c.mode || 'equation';
+  if (mode === 'chain') {
+    const f = chain(c);
+    return {
+      parts: [{ t: 'n', v: f.n[0] }, { t: 'op', v: f.ops[0] }, { t: 'n', v: f.n[1] }, { t: 'op', v: f.ops[1] }, { t: 'n', v: f.n[2] }, { t: 'op', v: '=' }, { t: 'blank' }],
+      answer: String(f.r), options: numberOptions(f.r, (c.range || 10) > 10 ? 4 : 3), prompt: tr('solve', lang),
+    };
+  }
   const icons: string[] = [...new Set<string>([...(c.icons || []), 'fruits/apple', 'fruits/grape', 'fruits/durian', 'fruits/lemon'])].slice(0, Math.max(3, (c.icons || []).length));
   if (mode === 'compare') {
     const range = c.range || 10;
@@ -119,7 +157,7 @@ export default function MathGame({ game, lang, mascot, onDone, onProgress, setPr
   const [picked, setPicked] = useState<string | null>(null);
   const [left, setLeft] = useState<number>(c.timer || 0);
   const ended = useRef(false);
-  const q = useMemo(() => makeQuestion(c, lang), [round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const q = useMemo(() => makeQuestion(c, lang, round, total), [round]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { setPicked(null); setPrompt(q.prompt); }, [q, setPrompt]);
   useEffect(() => { onProgress(0, total); }, [onProgress, total]);

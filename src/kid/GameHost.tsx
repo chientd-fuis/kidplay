@@ -12,9 +12,11 @@ export default function GameHost({ game, level = 0, lang, mascot, stars, say, on
   const [prompt, setP] = useState('');
   const last = useRef('');
   const Game = GAMES[game.template];
-  const setPrompt = useCallback((t: string) => {
+  const spoken = useRef('');
+  const setPrompt = useCallback((t: string, s?: string) => {
     setP(t);
-    if (t && t !== last.current) say(t);
+    spoken.current = s || t;
+    if (t && t !== last.current) say(spoken.current);
     last.current = t;
   }, [say]);
   const onProgress = useCallback((done: number, total: number) => setProg({ done, total }), []);
@@ -34,7 +36,7 @@ export default function GameHost({ game, level = 0, lang, mascot, stars, say, on
           <span className="pill"><Star size={26} /> {stars}</span>
         </div>
         <div className="row" style={{ justifyContent: 'center', minHeight: 60 }}>
-          <button className="btn round sun" aria-label="Nghe lại" onClick={() => say(prompt || bi(game.title, lang))}><Icon name="sound" /></button>
+          <button className="btn round sun" aria-label="Nghe lại" onClick={() => say((prompt && spoken.current) || bi(game.title, lang))}><Icon name="sound" /></button>
           <h1 style={{ fontSize: 'clamp(26px, 5cqh, 44px)', textAlign: 'center' }}>{prompt || bi(game.title, lang)}</h1>
         </div>
         <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>

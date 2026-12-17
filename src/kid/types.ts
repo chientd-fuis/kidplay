@@ -3,7 +3,7 @@ import type { Bi, Lang } from '@/lib/client/kid';
 export interface GameInfo {
   id: string;
   title: Bi;
-  template: 'count' | 'math' | 'memory' | 'pattern' | 'trace' | 'draw' | 'choose';
+  template: 'count' | 'math' | 'memory' | 'pattern' | 'trace' | 'draw' | 'choose' | 'viet';
   config: Record<string, any>;
   thumb: string;
   kind: 'game' | 'lesson';
@@ -35,5 +35,5 @@ export interface GameProps {
   onProgress: (done: number, total: number) => void;
   say: (text: string) => void;
   // Shows the instruction at the top and reads it aloud; the speaker button repeats it.
-  setPrompt: (text: string) => void;
+  setPrompt: (text: string, speech?: string) => void; // speech: what to read aloud when it differs from the text
 }

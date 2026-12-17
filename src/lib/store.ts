@@ -7,7 +7,7 @@ import { today, nowHHMM } from './util';
 import { AGES } from './seed';
 import { BYPASS_LOGIN } from './auth';
 
-export const TEMPLATES = ['count', 'math', 'memory', 'pattern', 'trace', 'draw', 'choose'] as const;
+export const TEMPLATES = ['count', 'math', 'memory', 'pattern', 'trace', 'draw', 'choose', 'viet'] as const;
 const PIN_MAX_FAILS = 3, PIN_LOCK_MS = 60_000;
 const ADMIN_MAX_FAILS = 5, ADMIN_LOCK_MS = 5 * 60_000;
 const DUMMY_HASH = bcrypt.hashSync('not-a-password', 10); // equal timing for unknown usernames
@@ -201,7 +201,8 @@ export async function bundle(parentId: string, childId: string) {
     usedSeconds: sessionsToday.reduce((n, x) => n + (x.seconds || 0), 0),
     starsToday: sessionsToday.reduce((n, x) => n + (x.stars || 0), 0),
     lessonsDoneToday: new Set(sessionsToday.filter((s) => s.kind === 'lesson' && s.stars > 0).map((s) => s.gameId)).size,
-    games: pick(c.gameIds), lessons: pick(c.lessonIds),
+    // lessons in course order (built-ins by catalog order, the parent's own after), so new lessons slot in place
+    games: pick(c.gameIds), lessons: pick([...(c.lessonIds || [])].sort((a, b) => (byId[a]?.builtIn ? byId[a].order : 1e6) - (byId[b]?.builtIn ? byId[b].order : 1e6))),
     progress: Object.fromEntries(progress.map((p) => [p.lessonId, { stars: p.bestStars, done: !!p.done, level: p.level || 1 }])),
   };
 }

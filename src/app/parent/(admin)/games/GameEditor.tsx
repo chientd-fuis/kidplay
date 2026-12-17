@@ -13,6 +13,7 @@ const TEMPLATES = [
   { id: 'memory', name: 'Lật thẻ tìm cặp', desc: 'Chọn nhân vật làm thẻ, chọn số cặp.', ages: '3–10 tuổi', thumb: 'animals/bunny' },
   { id: 'pattern', name: 'Quy luật', desc: 'Màu hoặc nhân vật lặp theo quy luật, bé chọn cái tiếp theo.', ages: '4–10 tuổi', thumb: 'fruits/grape' },
   { id: 'trace', name: 'Tập viết', desc: 'Gõ chữ, số hoặc từ; app tạo bài tô theo nét và chấm điểm.', ages: '3–8 tuổi', thumb: 'objects/pencil' },
+  { id: 'viet', name: 'Tiếng Việt', desc: 'Âm ghép, vần, dấu thanh, ghép âm, đánh vần: gõ các tiếng, app tự tách âm đầu, vần, dấu.', ages: '5–7 tuổi', thumb: 'letters/a' },
   { id: 'draw', name: 'Vẽ', desc: 'Vẽ tự do, vẽ đối xứng hoặc nối chấm thành hình.', ages: '3–10 tuổi', thumb: 'objects/book' },
 ];
 const DEFAULTS: Record<string, any> = {
@@ -23,9 +24,10 @@ const DEFAULTS: Record<string, any> = {
   trace: { chars: ['A', 'B', 'C'], rounds: 3 },
   draw: { mode: 'free', shapes: ['star', 'heart', 'house', 'fish'] },
   choose: { auto: 'letter', letters: '', rounds: 6, options: 3 },
+  viet: { mode: 'spell', words: ['ba', 'bà', 'mẹ', 'chó', 'nhà'], items: [], part: 'onset', rounds: 6, options: 3 },
 };
 const MATH_MODES = [
-  ['equation', 'Phép tính (3 + 4 = ?)'], ['missing', 'Tìm số ẩn (kem − 3 = 4)'], ['symbol', 'Toán ký hiệu hình (bướm = 1…)'],
+  ['equation', 'Phép tính (3 + 4 = ?)'], ['chain', 'Ba số liên tiếp (3 + 4 − 2 = ?)'], ['missing', 'Tìm số ẩn (kem − 3 = 4)'], ['symbol', 'Toán ký hiệu hình (bướm = 1…)'],
   ['compare', 'So sánh >, <, ='], ['sequence', 'Số còn thiếu trong dãy'], ['bond', 'Tách gộp bằng xúc xắc'], ['picture', 'Cộng bằng hình'],
 ];
 
@@ -184,7 +186,9 @@ export default function GameEditor({ initial, startTemplate, kids, owner }: { in
               <select value={config.mode} onChange={(e) => set('mode', e.target.value)}>{MATH_MODES.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select>
             </label>
             <div className="field"><span className="lbl">Phạm vi số</span><Chips options={[[10, 'Trong 10'], [20, 'Trong 20'], [30, 'Trong 30'], [50, 'Trong 50'], [100, 'Trong 100'], [1000, 'Trong 1000']]} value={config.range} onChange={(v) => set('range', v)} /></div>
-            {['equation', 'missing', 'symbol'].includes(config.mode) && (
+            {['equation', 'chain'].includes(config.mode) && <label className="row" style={{ gap: 8, fontWeight: 600 }}><input type="checkbox" checked={!!config.grow} onChange={(e) => setConfig({ ...config, grow: e.target.checked, from: config.from || 5 })} style={{ width: 20, height: 20 }} /> Số lớn dần trong bài (từ nhỏ đến phạm vi đã chọn)</label>}
+            {(config.tables || []).length === 1 && (config.ops || []).some((o: string) => o === '×' || o === '÷') && <label className="row" style={{ gap: 8, fontWeight: 600 }}><input type="checkbox" checked={!!config.ordered} onChange={(e) => set('ordered', e.target.checked)} style={{ width: 20, height: 20 }} /> Đọc bảng theo thứ tự trước (× 1 đến × 10), rồi hỏi lẫn</label>}
+            {['equation', 'missing', 'symbol', 'chain'].includes(config.mode) && (
               <div className="field"><span className="lbl">Phép tính</span>
                 <Chips multi options={[['+', 'Cộng'], ['-', 'Trừ'], ['×', 'Nhân'], ['÷', 'Chia']]} value={config.ops} onChange={(v) => v.length && set('ops', v)} />
                 <label className="row" style={{ gap: 8, fontWeight: 600 }}><input type="checkbox" checked={!!config.carry} onChange={(e) => set('carry', e.target.checked)} style={{ width: 20, height: 20 }} /> Cho phép có nhớ</label>
@@ -223,6 +227,24 @@ export default function GameEditor({ initial, startTemplate, kids, owner }: { in
           </>}
 
           {template === 'choose' && <ChooseEditor config={config} setConfig={setConfig} />}
+
+          {template === 'viet' && <>
+            <div className="field"><span className="lbl">Dạng bài</span><Chips options={[['part', 'Tìm âm đầu / vần'], ['tone', 'Dấu thanh'], ['blend', 'Ghép âm'], ['spell', 'Đánh vần']]} value={config.mode} onChange={(v) => set('mode', v)} /></div>
+            <label className="field"><span className="lbl">Các tiếng trong bài (cách nhau bằng dấu cách)</span>
+              <input value={(config.words || []).join(' ')} onChange={(e) => set('words', e.target.value.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 80))} placeholder="chó nhà thỏ biển chuột" />
+            </label>
+            {config.mode === 'part' && <>
+              <div className="field"><span className="lbl">Hỏi</span><Chips options={[['onset', 'Âm đầu (ch, tr, ngh…)'], ['rime', 'Vần (an, iên, ương…)']]} value={config.part || 'onset'} onChange={(v) => set('part', v)} /></div>
+              <label className="field"><span className="lbl">Âm / vần cần học (để trống = mọi âm trong các tiếng)</span>
+                <input value={(config.items || []).join(' ')} onChange={(e) => set('items', e.target.value.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 30))} placeholder="ch tr th" />
+              </label>
+            </>}
+            {config.mode === 'tone' && <div className="field"><span className="lbl">Các dấu trong bài</span><Chips multi options={[['ngang', 'Không dấu'], ['huyền', 'Huyền'], ['sắc', 'Sắc'], ['hỏi', 'Hỏi'], ['ngã', 'Ngã'], ['nặng', 'Nặng']]} value={config.tones || ['ngang', 'huyền', 'sắc', 'hỏi', 'ngã', 'nặng']} onChange={(v) => v.length > 1 && set('tones', v)} /></div>}
+            <div className="row" style={{ flexWrap: 'wrap' }}>
+              <Num label="Số câu" value={config.rounds} onChange={(v: number) => set('rounds', v)} max={20} />
+              <Num label="Số đáp án" value={config.options} onChange={(v: number) => set('options', v)} min={2} max={4} />
+            </div>
+          </>}
 
           <details>
             <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Nâng cao: sửa cấu hình JSON</summary>
