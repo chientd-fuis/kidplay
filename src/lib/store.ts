@@ -202,11 +202,14 @@ export async function bundle(parentId: string, childId: string) {
     starsToday: sessionsToday.reduce((n, x) => n + (x.stars || 0), 0),
     lessonsDoneToday: new Set(sessionsToday.filter((s) => s.kind === 'lesson' && s.stars > 0).map((s) => s.gameId)).size,
     games: pick(c.gameIds), lessons: pick(c.lessonIds),
-    progress: Object.fromEntries(progress.map((p) => [p.lessonId, { stars: p.bestStars, done: p.done }])),
+    progress: Object.fromEntries(progress.map((p) => [p.lessonId, { stars: p.bestStars, done: !!p.done, level: p.level || 1 }])),
   };
 }
 
-export async function recordSession(kid: { childId: string; parentId: string }, s: { gameId?: string; kind?: string; seconds?: number; stars?: number; correct?: number; total?: number }) {
+// A game level is passed with 2 stars or more; the next one then opens (one level at a time).
+export const PASS_STARS = 2, MAX_LEVEL = 50;
+
+export async function recordSession(kid: { childId: string; parentId: string }, s: { gameId?: string; kind?: string; seconds?: number; stars?: number; correct?: number; total?: number; level?: number }) {
   const seconds = Math.max(0, Math.min(3600, Math.round(Number(s.seconds) || 0)));
   const stars = Math.max(0, Math.min(3, Math.round(Number(s.stars) || 0)));
   const kind = s.kind === 'lesson' ? 'lesson' : s.kind === 'time' ? 'time' : 'game';
@@ -217,6 +220,17 @@ export async function recordSession(kid: { childId: string; parentId: string }, 
     const id = `${kid.childId}:${gameId}`;
     const cur = await pr.findOne({ _id: id });
     await pr.updateOne({ _id: id }, { $set: { ...kid, lessonId: gameId, bestStars: Math.max(stars, cur?.bestStars || 0), done: true, at: Date.now() } }, { upsert: true });
+  }
+  const level = Math.round(Number(s.level) || 0);
+  if (kind === 'game' && gameId && level >= 1 && stars >= PASS_STARS) {
+    const pr = await col('progress');
+    const id = `${kid.childId}:${gameId}`;
+    const cur = await pr.findOne({ _id: id });
+    const reached = cur?.level || 1;
+    if (level <= reached) { // only the level that is open counts, so levels cannot be skipped
+      const next = Math.min(MAX_LEVEL, Math.max(reached, level + 1));
+      await pr.updateOne({ _id: id }, { $set: { ...kid, lessonId: gameId, level: next, bestStars: Math.max(stars, cur?.bestStars || 0), done: false, at: Date.now() } }, { upsert: true });
+    }
   }
 }
 

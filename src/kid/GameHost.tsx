@@ -5,8 +5,8 @@ import { bi, Lang, sfx } from '@/lib/client/kid';
 import { GAMES } from './games';
 import type { GameInfo, Result } from './types';
 
-export default function GameHost({ game, lang, mascot, stars, say, onDone, onExit }: {
-  game: GameInfo; lang: Lang; mascot: string; stars: number; say: (t: string) => void; onDone: (r: Result) => void; onExit: () => void;
+export default function GameHost({ game, level = 0, lang, mascot, stars, say, onDone, onExit }: {
+  game: GameInfo; level?: number; lang: Lang; mascot: string; stars: number; say: (t: string) => void; onDone: (r: Result) => void; onExit: () => void;
 }) {
   const [prog, setProg] = useState({ done: 0, total: 1 });
   const [prompt, setP] = useState('');
@@ -30,6 +30,7 @@ export default function GameHost({ game, lang, mascot, stars, say, onDone, onExi
           <div className="bar grow" role="progressbar" aria-valuemin={0} aria-valuemax={prog.total} aria-valuenow={prog.done}>
             <i style={{ width: Math.round((prog.done / Math.max(1, prog.total)) * 100) + '%' }} />
           </div>
+          {level > 0 && <span className="pill" style={{ background: 'var(--blue)', color: '#fff' }}>{lang === 'vi' ? 'Màn' : 'Level'} {level}</span>}
           <span className="pill"><Star size={26} /> {stars}</span>
         </div>
         <div className="row" style={{ justifyContent: 'center', minHeight: 60 }}>

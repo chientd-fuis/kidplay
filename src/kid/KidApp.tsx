@@ -11,6 +11,7 @@ import GameHost from './GameHost';
 import Reward from './Reward';
 import Mascot from '@/components/Mascot';
 import CuteLoader from '@/components/CuteLoader';
+import { hasLevels, LEVEL_CHARS, levelConfig, MAX_LEVEL, PASS_STARS } from './levels';
 import { useLang, useServiceWorker } from '@/components/useLang';
 import { AGE_LOOK, charUrl, charsInConfig, goLandscape, loadSvg, preload, speak, tr, unlockAudio, Expr } from '@/lib/client/kid';
 import type { Bundle, GameInfo, Result } from './types';
@@ -28,11 +29,13 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [pct, setPct] = useState(0);
   const [current, setCurrent] = useState<GameInfo | null>(null);
+  const [playing, setPlaying] = useState<GameInfo | null>(null); // current with this level's config
+  const [level, setLevel] = useState(0); // 0 = no levels (lessons, drawing)
   const [result, setResult] = useState<Result | null>(null);
   const [used, setUsed] = useState(0); // seconds today, server total + this visit
   const [stars, setStars] = useState(0);
   const [doneToday, setDoneToday] = useState<Set<string>>(new Set());
-  const [progress, setProgress] = useState<Record<string, { stars: number; done: boolean }>>({});
+  const [progress, setProgress] = useState<Record<string, { stars: number; done: boolean; level?: number }>>({});
   const [restEyes, setRestEyes] = useState(false);
   const queue = useRef<any[]>([]);
   const pending = useRef(0);
@@ -74,6 +77,7 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
       try { if (!localStorage.getItem('kp_lang')) setLang(b.settings.lang); } catch {}
       const chars = new Set<string>([look.char, 'heroes/star-kid', 'animals/cat']);
       [...b.games, ...b.lessons].forEach((g) => { chars.add(g.thumb); charsInConfig(g.config).forEach((c) => chars.add(c)); });
+      if (b.games.some(hasLevels)) LEVEL_CHARS.forEach((c) => chars.add(c)); // new themes in later levels
       const exprs: Expr[] = ['smile', 'happy', 'wow', 'wink'];
       const urls = new Set<string>();
       chars.forEach((c) => exprs.forEach((e) => urls.add(charUrl(c, e))));
@@ -114,12 +118,21 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
   }, [used, limit, phase, bundle, flush]);
 
   // ---------------------------------------------------------------- navigation
-  const start = (g: GameInfo) => { setCurrent(g); setResult(null); setPhase('game'); };
+  // A play game starts at the child's open level, with that level's (random) setup.
+  const start = (g: GameInfo, at?: number) => {
+    const lv = hasLevels(g) ? at || progress[g.id]?.level || 1 : 0;
+    setCurrent(g); setLevel(lv); setPlaying(lv ? { ...g, config: levelConfig(g, lv) } : g);
+    setResult(null); setPhase('game');
+  };
   const finish = (r: Result) => {
     if (!current) return;
-    queue.current.push({ gameId: current.id, kind: current.kind, seconds: 0, stars: r.stars, correct: r.correct, total: r.total });
+    queue.current.push({ gameId: current.id, kind: current.kind, seconds: 0, stars: r.stars, correct: r.correct, total: r.total, level: level || undefined });
     flush();
     setStars((s) => s + r.stars);
+    if (level && r.stars >= PASS_STARS) {
+      const next = Math.min(MAX_LEVEL, level + 1);
+      setProgress((p) => ({ ...p, [current.id]: { stars: Math.max(r.stars, p[current.id]?.stars || 0), done: false, level: Math.max(next, p[current.id]?.level || 1) } }));
+    }
     if (current.kind === 'lesson') {
       setDoneToday((d) => new Set(d).add(current.id));
       setProgress((p) => ({ ...p, [current.id]: { stars: Math.max(r.stars, p[current.id]?.stars || 0), done: true } }));
@@ -157,11 +170,12 @@ export default function KidApp({ child, unlocked }: { child: ChildInfo; unlocked
     <>
       {phase === 'home' && <Home {...common} lessonsToday={lessonsToday} nextLesson={nextLesson} progress={progress} onStart={start} onMap={() => setPhase('map')} />}
       {phase === 'map' && <LearnMap {...common} progress={progress} nextLesson={nextLesson} onStart={start} onBack={() => setPhase('home')} />}
-      {phase === 'game' && current && <GameHost game={current} lang={lang} mascot={look.char} stars={stars} say={say} onDone={finish} onExit={goHome} />}
+      {phase === 'game' && current && playing && <GameHost game={playing} level={level} lang={lang} mascot={look.char} stars={stars} say={say} onDone={finish} onExit={goHome} />}
       {phase === 'reward' && current && result && (
-        <Reward lang={lang} game={current} result={result}
-          onAgain={() => start(current)} onHome={goHome}
-          onNext={current.kind === 'lesson' && nextLesson ? () => start(nextLesson) : null} say={say} />
+        <Reward lang={lang} game={current} result={result} level={level} passed={result.stars >= PASS_STARS}
+          onAgain={() => start(current, level || undefined)} onHome={goHome}
+          onNext={current.kind === 'lesson' ? (nextLesson ? () => start(nextLesson) : null)
+            : level && result.stars >= PASS_STARS && level < MAX_LEVEL ? () => start(current, level + 1) : null} say={say} />
       )}
       {(phase === 'timeup' || phase === 'closed') && (
         <div className="kid" style={{ background: '#1E3A8A', color: '#fff' }}>

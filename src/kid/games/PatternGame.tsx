@@ -18,14 +18,15 @@ export default function PatternGame({ game, lang, mascot, onDone, onProgress, se
   const q = useMemo(() => {
     const kind: string = pick(c.kinds?.length ? c.kinds : ['AB']);
     const letters = [...new Set(kind.split(''))];
-    const pool: string[] = shuffle<string>(colors ? COLORS : c.pool).slice(0, Math.max(3, letters.length));
+    const nOpt = Math.min(4, c.options || 3);
+    const pool: string[] = shuffle<string>(colors ? COLORS : c.pool).slice(0, Math.max(nOpt, letters.length));
     const map: Record<string, string> = {};
     letters.forEach((L, i) => (map[L] = pool[i]));
     const seq: string[] = [];
     while (seq.length < 7) for (const L of kind) seq.push(map[L]);
     const shown = seq.slice(0, Math.min(seq.length - 1, kind.length * 2 + 1));
     const ans = seq[shown.length];
-    const opts: string[] = shuffle<string>([...new Set<string>([ans, ...pool])].slice(0, 3));
+    const opts: string[] = shuffle<string>([...new Set<string>([ans, ...pool])].slice(0, nOpt));
     if (!opts.includes(ans)) opts[0] = ans;
     return { shown, ans, opts };
   }, [round]); // eslint-disable-line react-hooks/exhaustive-deps

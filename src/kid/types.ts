@@ -21,7 +21,7 @@ export interface Bundle {
   lessonsDoneToday: number;
   games: GameInfo[];
   lessons: GameInfo[];
-  progress: Record<string, { stars: number; done: boolean }>;
+  progress: Record<string, { stars: number; done: boolean; level?: number }>;
 }
 
 export interface Result { stars: number; correct: number; total: number }

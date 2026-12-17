@@ -4,6 +4,7 @@ import Mascot from '@/components/Mascot';
 import Icon, { Star } from '@/components/Icon';
 import { bi, Lang, sfx, tr, unlockAudio } from '@/lib/client/kid';
 import type { Bundle, GameInfo } from './types';
+import { hasLevels } from './levels';
 
 export type CommonProps = {
   age: number; name: string; lang: Lang; setLang: (l: Lang) => void; look: { char: string; bg: string };
@@ -108,6 +109,7 @@ export default function Home(p: CommonProps & {
                   <Mascot char={g.thumb} expr="smile" anim={null} size="62%" style={{ position: 'relative' }} />
                   <span className="tname">{bi(g.title, lang)}</span>
                   {g.parentMade && <span className="badge">{tr('parentMade', lang)}</span>}
+                  {hasLevels(g) && <span className="lvl">{lang === 'vi' ? 'Màn' : 'Lv'} {p.progress[g.id]?.level || 1}</span>}
                 </button>
               ))}
             </div>
@@ -134,6 +136,7 @@ export default function Home(p: CommonProps & {
         .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532D; }
         .tile .tbg { position: absolute; inset: 0 0 44% 0; }
         .tile .tname { position: relative; font-size: clamp(18px, 2.6cqh, 22px); font-weight: 800; line-height: 1.1; text-align: center; }
+        .tile .lvl { position: absolute; top: 8px; right: 8px; font-size: 14px; font-weight: 800; background: var(--blue); color: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; }
         .tile .badge { position: absolute; top: 8px; left: 8px; font-size: 13px; font-weight: 800; background: var(--ink); color: var(--sun); border-radius: 999px; padding: 2px 10px; }
         .lockover { position: absolute; inset: 0; border-radius: 24px; background: rgba(59,42,32,.72); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 800; text-align: center; padding: 24px; }
         @container kid (max-height: 500px) {
